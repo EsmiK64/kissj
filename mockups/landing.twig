@@ -1,5 +1,4 @@
 {% extends "_mockup-layout.twig" %}
-{% from "components/_macros.twig" import splitTile %}
 {% set pageTitle = 'kissj – Skautský registrační systém' %}
 
 {% block shell %}
@@ -21,58 +20,58 @@
     <section class="admin-card" style="padding: 28px;">
         <div class="admin-card-header" style="margin-bottom: 18px;">
             <div>
-                <h2 style="font-size: 1.6rem; margin-bottom: 6px;">Aktivní akce v kissj</h2>
+                <h2 style="font-size: 1.55rem; margin-bottom: 6px;">Aktivní akce v kissj</h2>
                 <span class="text-muted">Vyber akci a projdi si kompletní registraci krok za krokem (vyplňování polí, přidávání členů, uzamčení, platba, programy).</span>
             </div>
         </div>
         <div class="tile-grid">
-            <a href="/pages/p-login.twig" class="split-tile" data-pick-event="Obrok 27" data-pick-theme="/eventSpecificCss/stylesObrok27.css">
-                <div class="split-tile-main">
-                    <span class="split-tile-title">Obrok 27</span>
-                    <span class="split-tile-sub">14.–16. 5. 2027 · Roveři a rangers · Družiny, IST, Hosté</span>
+            <a href="/pages/p-login.twig" class="tile-split" data-pick-event="Obrok 27" data-pick-theme="/eventSpecificCss/stylesObrok27.css">
+                <div class="tile-split-left">
+                    <div class="tile-split-title">Obrok 27</div>
+                    <div class="tile-split-sub">14.–16. 5. 2027 · Roveři a rangers · Družiny, IST, Hosté</div>
                 </div>
-                <div class="split-tile-metric">
-                    <span class="split-tile-num">14</span>
-                    <span class="split-tile-unit">dní zbývá</span>
-                </div>
-            </a>
-            <a href="/pages/p-login.twig" class="split-tile" data-pick-event="Navigamus 27" data-pick-theme="/eventSpecificCss/stylesNavigamus27.css">
-                <div class="split-tile-main">
-                    <span class="split-tile-title">Navigamus 27</span>
-                    <span class="split-tile-sub">Vodní skauti · Plzeň · Družiny, IST, OT</span>
-                </div>
-                <div class="split-tile-metric">
-                    <span class="split-tile-num">62</span>
-                    <span class="split-tile-unit">dní zbývá</span>
+                <div class="tile-split-right">
+                    <span class="tile-split-num">14</span>
+                    <span class="tile-split-unit">dní zbývá</span>
                 </div>
             </a>
-            <a href="/pages/p-login.twig" class="split-tile" data-pick-event="CEJ 26" data-pick-theme="/eventSpecificCss/stylesCej26.css">
-                <div class="split-tile-main">
-                    <span class="split-tile-title">CEJ 26</span>
-                    <span class="split-tile-sub">Central European Jamboree · Kontingenty, Oddíly (TL/TP), IST</span>
+            <a href="/pages/p-login.twig" class="tile-split" data-pick-event="Navigamus 27" data-pick-theme="/eventSpecificCss/stylesNavigamus27.css">
+                <div class="tile-split-left">
+                    <div class="tile-split-title">Navigamus 27</div>
+                    <div class="tile-split-sub">Vodní skauti · Plzeň · Družiny, IST, OT</div>
                 </div>
-                <div class="split-tile-metric">
-                    <span class="split-tile-num">CZ</span>
-                    <span class="split-tile-unit">otevřeno</span>
+                <div class="tile-split-right">
+                    <span class="tile-split-num">62</span>
+                    <span class="tile-split-unit">dní zbývá</span>
                 </div>
             </a>
-            <a href="/pages/p-login.twig" class="split-tile" data-pick-event="Korbo 26" data-pick-theme="/eventSpecificCss/stylesKorbo.css">
-                <div class="split-tile-main">
-                    <span class="split-tile-title">Korbo 26</span>
-                    <span class="split-tile-sub">Roverská akce · Technické týmy (TTL/TTP), IST</span>
+            <a href="/pages/p-login.twig" class="tile-split" data-pick-event="CEJ 26" data-pick-theme="/eventSpecificCss/stylesCej26.css">
+                <div class="tile-split-left">
+                    <div class="tile-split-title">CEJ 26</div>
+                    <div class="tile-split-sub">Central European Jamboree · Kontingenty, Družiny (PL/TP), IST</div>
                 </div>
-                <div class="split-tile-metric">
-                    <span class="split-tile-num">TTL</span>
-                    <span class="split-tile-unit">otevřeno</span>
+                <div class="tile-split-right">
+                    <span class="tile-split-num">CZ</span>
+                    <span class="tile-split-unit">otevřeno</span>
+                </div>
+            </a>
+            <a href="/pages/p-login.twig" class="tile-split" data-pick-event="Korbo 26" data-pick-theme="/eventSpecificCss/stylesKorbo.css">
+                <div class="tile-split-left">
+                    <div class="tile-split-title">Korbo 26</div>
+                    <div class="tile-split-sub">Roverská akce · Technické týmy (TTL/TTP), IST</div>
+                </div>
+                <div class="tile-split-right">
+                    <span class="tile-split-num">TTL</span>
+                    <span class="tile-split-unit">otevřeno</span>
                 </div>
             </a>
         </div>
     </section>
 
-    <div class="two-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 18px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px;">
         <section class="admin-card" style="margin-bottom: 0;">
             <h2>Co kissj umí</h2>
-            <ul style="line-height: 1.8; padding-left: 20px; margin: 8px 0 0;">
+            <ul style="line-height: 1.8; padding-left: 20px; margin: 10px 0 0;">
                 <li>Jednoduché nastavení rolí, limitů, polí a termínů pro každou skautskou akci.</li>
                 <li>Automatické e-maily, přihlášení přes SkautIS i e-mailové odkazy.</li>
                 <li>Párování bankovních plateb (Fio API), QR platby a PDF potvrzení.</li>
@@ -82,11 +81,11 @@
         <section class="admin-card" style="margin-bottom: 0;">
             <h2>Rychlé vstupy pro revizi návrhu</h2>
             <p class="text-muted text-small">Vyber si pohled nebo otevři kompletní mapu všech obrazovek.</p>
-            <div class="row-wrap" style="gap: 10px; margin-top: 12px;">
-                <a href="/pages/p-login.twig" class="btn btn-small"><i class="material-icons">login</i> Spustit registraci účastníka</a>
-                <a href="/alt-1-command-tiles.twig" class="btn btn-small btn-grey"><i class="material-icons">admin_panel_settings</i> Otevřít Admin Hub</a>
-                <a href="/pages/sitemap.twig" class="btn btn-small btn-grey"><i class="material-icons">map</i> Mapa všech obrazovek</a>
-                <a href="/pages/emails.twig" class="btn btn-small btn-grey"><i class="material-icons">mail</i> Náhledy e-mailů</a>
+            <div class="action-bar" style="margin-top: 12px;">
+                <a href="/pages/p-login.twig" class="btn btn-small"><i class="material-icons" aria-hidden="true">login</i> Spustit registraci</a>
+                <a href="/alt-1-command-tiles.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">admin_panel_settings</i> Admin Hub</a>
+                <a href="/pages/sitemap.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">map</i> Mapa obrazovek</a>
+                <a href="/pages/emails.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">mail</i> E-maily</a>
             </div>
         </section>
     </div>
@@ -95,11 +94,11 @@
         <div class="admin-card-header">
             <div>
                 <h3>Akce, které použily kissj</h3>
-                <span class="text-small text-muted">Ukázka karuselu minulých akcí (při najetí nebo fokusu se zastaví).</span>
+                <span class="text-small text-muted">Přehled skautských akcí využívajících kissj.</span>
             </div>
             <a href="/pages/p-roster.twig" class="btn btn-mini btn-grey">Veřejný seznam družin</a>
         </div>
-        <div class="row-wrap" style="gap: 12px;">
+        <div class="row-wrap" style="gap: 10px;">
             <span class="pill pill-neutral">Obrok 25</span>
             <span class="pill pill-neutral">Navigamus 25</span>
             <span class="pill pill-neutral">CEJ 24</span>

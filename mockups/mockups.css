@@ -44,40 +44,77 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 6px 24px;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 7px 24px;
     background: var(--surface-subtle);
     border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
 }
 
-/* Signature Huge Button Refinements (K7 states + icon alignment)
-   Hierarchy: Primary .btn > .btn-tile > .btn-small / .btn-mini */
+/* Signature Huge Button Refinements (K7 states + pixel-aligned a/button parity)
+   Hierarchy: Primary .btn > .tile-split > .btn-small (42px, matches inputs) > .btn-mini (32px) */
 .btn {
     transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    font-size: 1.45rem;
+    gap: 8px;
+    margin: 0;
+    border: none;
+    box-sizing: border-box;
+    text-decoration: none;
+    vertical-align: middle;
+    line-height: 1.2;
+    font-family: inherit;
+    font-size: 1.15rem;
     font-weight: 700;
-    padding: 18px 26px;
+    padding: 13px 22px;
+    min-height: 48px;
+    cursor: pointer;
 }
 
 .btn-small {
-    font-size: 1rem;
-    padding: 10px 16px;
+    font-size: 0.95rem;
+    padding: 9px 16px;
+    min-height: 42px;
+    gap: 6px;
 }
 
 .btn-mini {
-    font-size: 0.86rem;
-    padding: 5px 10px;
+    font-size: 0.83rem;
+    padding: 5px 11px;
+    min-height: 32px;
+    gap: 5px;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    gap: 0;
 }
 
 .btn-block {
     display: flex;
     width: 100%;
+}
+
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.action-bar-center {
+    justify-content: center;
+}
+
+.action-bar-end {
+    justify-content: flex-end;
 }
 
 .btn:hover:not(:disabled) {
@@ -817,4 +854,124 @@ body.theme-obrok27 .funnel-seg-open { background: var(--o27-grey, #8c96a5); }
 
 .kv-label {
     color: var(--color-grey);
+}
+
+/* ==========================================================================
+   UX Polish: Key-Value Rows, Form Fields, Active Nav, Demo Bar, Checklist
+   ========================================================================== */
+.kv-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.94rem;
+}
+
+.kv-row:last-child {
+    border-bottom: none;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group > label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+textarea.modern-input {
+    height: auto;
+    min-height: 86px;
+    padding: 10px 14px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.field-error {
+    color: var(--status-err-ink);
+    font-size: 0.82rem;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.modern-input.is-invalid,
+.modern-select.is-invalid {
+    border-color: #b42318;
+    box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.16);
+}
+
+.admin-topbar-meta a {
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background-color 120ms ease;
+}
+
+.admin-topbar-meta a:hover {
+    background: var(--surface-subtle);
+}
+
+.admin-topbar-meta a.is-current {
+    background: var(--color-main);
+    color: var(--color-card-background);
+    font-weight: 700;
+}
+
+.mockup-controls-bar {
+    background: var(--color-card-background);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    font-size: 0.84rem;
+}
+
+.ux-checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.ux-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-subtle);
+    background: var(--color-card-background);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.ux-check-item:hover {
+    border-color: var(--color-main);
+    transform: translateY(-1px);
+}
+
+.ux-check-item.is-done {
+    border-color: #4d8b31;
+    background: var(--status-ok-bg);
+    color: var(--status-ok-ink);
+}
+
+.ux-check-item.is-next {
+    border-color: var(--color-main);
+    box-shadow: 0 0 0 2px rgba(107, 150, 202, 0.2);
+}
+
+.pill-danger {
+    background: var(--status-err-bg);
+    color: var(--status-err-ink);
 }

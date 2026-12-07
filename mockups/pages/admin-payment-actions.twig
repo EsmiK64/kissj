@@ -53,7 +53,7 @@
                 <label for="canp-reason">Důvod zrušení platby (VS 2704829)</label>
                 <input id="canp-reason" class="modern-input" type="text" value="Duplicitně vystavená platba" style="width: 100%;">
             </div>
-            <button type="submit" class="btn btn-small" style="background: #c62828; border-color: #c62828;">Zrušit platbu</button>
+            <button type="submit" class="btn btn-small btn-danger">Zrušit platbu</button>
         </form>
         <div class="alert alert-warning" style="display: none; margin-top: 12px;">Platba byla označena jako zrušená a e-mail byl odeslán.</div>
     </section>
@@ -83,16 +83,18 @@
             <button type="button" class="btn btn-small" onclick="document.getElementById('auto-pair-done').style.display='';"><i class="material-icons" aria-hidden="true">sync</i> Spárovat s bankou nyní</button>
         </div>
         <div id="auto-pair-done" class="alert alert-success" style="display: none; margin-bottom: 12px;">Staženo 3 nové pohyby z Fio banky, 2 automaticky spárovány!</div>
-        <table class="data-table">
-            <thead>
-                <tr><th>Datum</th><th>Protiúčet</th><th>VS</th><th>Částka</th><th>Stav</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>2027-04-22</td><td>Jan Novák</td><td>2704829</td><td>2 400 Kč</td><td><span class="pill pill-ok">Spárováno</span></td></tr>
-                <tr><td>2027-04-22</td><td>Marie Králová</td><td>999999</td><td>2 400 Kč</td><td><span class="pill pill-warn">Neznámý VS</span></td></tr>
-                <tr><td>2027-04-21</td><td>Petr Dvořák</td><td>2704112</td><td>1 200 Kč</td><td><span class="pill pill-danger">Jiná částka</span></td></tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Datum</th><th>Protiúčet</th><th>VS</th><th>Částka</th><th>Stav</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2027-04-22</td><td>Jan Novák</td><td>2704829</td><td>2 400 Kč</td><td><span class="pill pill-ok">Spárováno</span></td></tr>
+                    <tr><td>2027-04-22</td><td>Marie Králová</td><td>999999</td><td>2 400 Kč</td><td><span class="pill pill-warn">Neznámý VS</span></td></tr>
+                    <tr><td>2027-04-21</td><td>Petr Dvořák</td><td>2704112</td><td>1 200 Kč</td><td><span class="pill pill-err">Jiná částka</span></td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 </div>
 {% endblock %}

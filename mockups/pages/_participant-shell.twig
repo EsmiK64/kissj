@@ -20,21 +20,20 @@
     </nav>
 </header>
 
-<div class="mockup-controls-bar" style="background: var(--color-card-background); border-bottom: 1px solid rgba(128,128,128,0.2); padding: 8px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem;">
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+<div class="mockup-controls-bar">
+    <div class="row-wrap" style="gap: 8px;">
         <strong>Ovládání dema:</strong>
         <label for="demo-role-select">Role:</label>
-        <select id="demo-role-select" class="modern-select" style="height: 28px; padding: 1px 24px 1px 8px; font-size: 0.82rem;">
+        <select id="demo-role-select" class="modern-select" style="height: 32px; padding: 2px 28px 2px 10px; font-size: 0.83rem;">
             <option value="pl">Vedoucí patroly (PL)</option>
-            <option value="tl">Vedoucí oddílu (TL)</option>
-            <option value="tp">Účastník oddílu (TP)</option>
+            <option value="tp">Účastník družiny (TP)</option>
             <option value="ist">Servis tým (IST)</option>
             <option value="guest">Host (Guest)</option>
             <option value="ttl">Vedoucí tech. týmu (TTL)</option>
             <option value="ot">Organizační tým (OT)</option>
         </select>
         <label for="demo-status-select">Stav:</label>
-        <select id="demo-status-select" class="modern-select" style="height: 28px; padding: 1px 24px 1px 8px; font-size: 0.82rem;">
+        <select id="demo-status-select" class="modern-select" style="height: 32px; padding: 2px 28px 2px 10px; font-size: 0.83rem;">
             <option value="open">Otevřená (open)</option>
             <option value="closed">Uzamčená (closed)</option>
             <option value="approved">Schválená – čeká platba (approved)</option>
@@ -42,9 +41,9 @@
             <option value="cancelled">Zrušená (cancelled)</option>
         </select>
     </div>
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-mini" id="demo-fill-sample" style="margin: 0;"><i class="material-icons" style="font-size: 14px;">auto_fix_high</i> Vyplnit vzorová data</button>
-        <button type="button" class="btn btn-mini btn-grey" id="demo-reset-state" style="margin: 0;"><i class="material-icons" style="font-size: 14px;">restart_alt</i> Reset</button>
+    <div class="row-wrap" style="gap: 8px;">
+        <button type="button" class="btn btn-mini" id="demo-fill-sample"><i class="material-icons" aria-hidden="true">auto_fix_high</i> Vyplnit vzorová data</button>
+        <button type="button" class="btn btn-mini btn-grey" id="demo-reset-state"><i class="material-icons" aria-hidden="true">restart_alt</i> Reset</button>
     </div>
 </div>
 

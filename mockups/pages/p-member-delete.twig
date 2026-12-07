@@ -7,9 +7,9 @@
     <i class="material-icons" aria-hidden="true" style="font-size: 46px; color: #c62828;">person_remove</i>
     <h2>Opravdu chceš odstranit účastníka?</h2>
     <p>Účastník <strong id="p-member-delete-name">Anna Dvořáková</strong> bude odebrán z tvé skupiny. Tuto akci nepůjde vrátit zpět.</p>
-    <div class="row-wrap" style="justify-content: center; gap: 10px; margin-top: 18px;">
-        <button type="button" class="btn" id="p-member-delete-confirm" style="background: #c62828; border-color: #c62828;">Ano, odstranit</button>
-        <a href="/pages/p-dashboard.twig" class="btn btn-grey">Zrušit</a>
+    <div class="action-bar action-bar-center">
+        <button type="button" class="btn btn-small btn-danger" id="p-member-delete-confirm"><i class="material-icons" aria-hidden="true">delete</i> Ano, odstranit</button>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey">Zrušit</a>
     </div>
 </section>
 {% endblock %}

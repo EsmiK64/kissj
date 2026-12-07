@@ -19,9 +19,9 @@
                 <label><input type="checkbox"> Hosté (Guest) – 29 ks</label>
                 <label><input type="checkbox"> Organizační tým (OT) – 42 ks</label>
             </div>
-            <div class="row-wrap" style="gap: 10px; margin-top: 14px;">
-                <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">badge</i> Vygenerovat PDF (771 visaček)</button>
-                <button type="button" class="btn btn-grey btn-small" onclick="window.print()">Tisknout náhled</button>
+            <div class="action-bar">
+                <button type="submit" class="btn btn-small"><i class="material-icons" aria-hidden="true">badge</i> Vygenerovat PDF (771 visaček)</button>
+                <button type="button" class="btn btn-small btn-grey" onclick="window.print()">Tisknout náhled</button>
             </div>
         </form>
         <div id="badge-gen-done" class="alert alert-success" style="display: none; margin-top: 14px;">Soubor <code>obrok27-badges-pl-pp-ist.pdf</code> připraven ke stažení.</div>
@@ -35,7 +35,7 @@
             <div class="text-muted">Vlk · Lišáci z Brna</div>
             <div style="margin: 10px 0;"><span class="pill pill-info">Vedoucí patroly</span> <span class="pill pill-ok">Zelený podtábor</span></div>
             <div style="display: flex; justify-content: center; margin-top: 10px;">
-                {{ qrPlaceholder('KISSJ-ENTRY-OBR-4829') }}
+                {{ qrPlaceholder(128, 'Visačka QR') }}
             </div>
             <div class="text-small text-muted" style="margin-top: 6px;">OBR-4829 · #0142</div>
         </div>

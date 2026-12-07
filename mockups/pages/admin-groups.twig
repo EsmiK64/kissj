@@ -1,35 +1,44 @@
 {% extends "pages/_admin-subpage-shell.twig" %}
-{% set sectionTitle = 'Oddíly, Tech týmy & OT' %}
-{% set pageTitle = 'Správa skupin a týmů – kissj Admin' %}
+{% set sectionTitle = 'Družiny, Tech týmy & OT' %}
+{% set pageTitle = 'Správa družin a týmů – kissj Admin' %}
 
 {% block pageContent %}
 <div style="display: grid; gap: 18px;">
-    <section class="admin-card" id="troops">
+    <section class="admin-card" id="patrols">
         <div class="admin-card-header">
             <div>
-                <h2>Správa oddílů (Troop Management)</h2>
-                <span class="text-small text-muted">Připínání, odepínání a prohození vedoucího oddílu.</span>
+                <h2>Správa družin &amp; připojení účastníků</h2>
+                <span class="text-small text-muted">Připínání a odepínání účastníků družiny (TP) ke konkrétní družině.</span>
             </div>
-            <a href="/pages/participants.twig" class="btn btn-small btn-grey">Zpět na účastníky</a>
+            <a href="/pages/participants.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Účastníci</a>
         </div>
-        <form class="row-wrap" style="gap: 8px; margin-bottom: 14px;" onsubmit="event.preventDefault(); document.getElementById('troop-tie-done').style.display='';">
-            <select class="modern-select" aria-label="Vedoucí oddílu"><option>7. oddíl Vlčata (Martin Král)</option><option>12. oddíl Panteři (Eva Novotná)</option></select>
-            <select class="modern-select" aria-label="Nepřiřazený účastník"><option>Lukáš Černý (TP-3341 · Otevřeno)</option><option>Klára Procházková (TP-9102 · Uzamčeno)</option></select>
-            <button type="submit" class="btn btn-small">Připnout k oddílu</button>
+        <form class="row-wrap" style="gap: 10px; margin-bottom: 14px;" onsubmit="event.preventDefault(); document.getElementById('troop-tie-done').style.display='';">
+            <select class="modern-select" aria-label="Družina"><option>Lišáci z Brna (Jan Novák)</option><option>Bobři Plzeň (Marie Králová)</option></select>
+            <select class="modern-select" aria-label="Nepřiřazený účastník družiny"><option>Lukáš Černý (TP-3341 · Otevřeno)</option><option>Klára Procházková (TP-9102 · Uzamčeno)</option></select>
+            <button type="submit" class="btn btn-small">Připnout k družině</button>
         </form>
-        <div id="troop-tie-done" class="alert alert-success" style="display: none; margin-bottom: 12px;">Účastník byl úspěšně připnut k oddílu.</div>
-        <table class="data-table">
-            <thead><tr><th>Oddíl</th><th>Vedoucí</th><th>Účastníci</th><th>Stav</th><th>Akce</th></tr></thead>
-            <tbody>
-                <tr>
-                    <td><strong>7. oddíl Vlčata</strong></td>
-                    <td>Martin Král</td>
-                    <td>8 účastníků</td>
-                    <td><span class="pill pill-ok">Zaplaceno</span></td>
-                    <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail / Prohodit vedoucího</a></td>
-                </tr>
-            </tbody>
-        </table>
+        <div id="troop-tie-done" class="alert alert-success" style="display: none; margin-bottom: 12px;">Účastník byl úspěšně připnut k družině.</div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Družina</th><th>Vedoucí patroly</th><th>Členové</th><th>Stav</th><th>Akce</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Lišáci z Brna</strong></td>
+                        <td>Jan Novák</td>
+                        <td>4 účastníci</td>
+                        <td><span class="pill pill-ok">Zaplaceno</span></td>
+                        <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bobři Plzeň</strong></td>
+                        <td>Marie Králová</td>
+                        <td>5 účastníků</td>
+                        <td><span class="pill pill-warn">Čeká platba</span></td>
+                        <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
     <section class="admin-card" id="technical-teams">
@@ -40,25 +49,27 @@
             </div>
             <span class="pill pill-info">3 týmy · 24 osob</span>
         </div>
-        <table class="data-table">
-            <thead><tr><th>Název týmu</th><th>Vedoucí (TTL)</th><th>Členové</th><th>Stav</th><th>Akce</th></tr></thead>
-            <tbody>
-                <tr>
-                    <td><strong>Elektro &amp; Zvuk</strong></td>
-                    <td>Ondřej Malý</td>
-                    <td>7 členů (celkem 8)</td>
-                    <td><span class="pill pill-ok">Zaplaceno</span></td>
-                    <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Spravovat</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Stavba &amp; Dřevo</strong></td>
-                    <td>Jakub Procházka</td>
-                    <td>11 členů (celkem 12)</td>
-                    <td><span class="pill pill-warn">Otevřeno</span></td>
-                    <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Spravovat</a></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Název týmu</th><th>Vedoucí (TTL)</th><th>Členové</th><th>Stav</th><th>Akce</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Elektro &amp; Zvuk</strong></td>
+                        <td>Ondřej Malý</td>
+                        <td>7 členů (celkem 8)</td>
+                        <td><span class="pill pill-ok">Zaplaceno</span></td>
+                        <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Spravovat</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stavba &amp; Dřevo</strong></td>
+                        <td>Jakub Procházka</td>
+                        <td>11 členů (celkem 12)</td>
+                        <td><span class="pill pill-warn">Otevřeno</span></td>
+                        <td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Spravovat</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
     <section class="admin-card" id="organizing-team">
@@ -69,13 +80,15 @@
             </div>
             <span class="pill pill-ok">42 členů</span>
         </div>
-        <table class="data-table">
-            <thead><tr><th>Jméno</th><th>Přezdívka</th><th>Příjezd – odjezd</th><th>Strava</th><th>Akce</th></tr></thead>
-            <tbody>
-                <tr><td>Tomáš Klíma</td><td>Tom</td><td>13. 5. – 17. 5.</td><td>Bez omezení</td><td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail</a></td></tr>
-                <tr><td>Adéla Horáková</td><td>Áďa</td><td>12. 5. – 17. 5.</td><td>Vegetarián</td><td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail</a></td></tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Jméno</th><th>Přezdívka</th><th>Příjezd – odjezd</th><th>Strava</th><th>Akce</th></tr></thead>
+                <tbody>
+                    <tr><td>Tomáš Klíma</td><td>Tom</td><td>13. 5. – 17. 5.</td><td>Bez omezení</td><td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail</a></td></tr>
+                    <tr><td>Adéla Horáková</td><td>Áďa</td><td>12. 5. – 17. 5.</td><td>Vegetarián</td><td><a href="/pages/participant-detail.twig" class="btn btn-mini btn-grey">Detail</a></td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 </div>
 {% endblock %}

@@ -21,8 +21,7 @@
 
     const ROLE_LABELS = {
         pl: 'Vedoucí patroly (PL)',
-        tl: 'Vedoucí oddílu (TL)',
-        tp: 'Účastník oddílu (TP)',
+        tp: 'Účastník družiny (TP)',
         ist: 'Servis tým (IST)',
         guest: 'Host (Guest)',
         ttl: 'Vedoucí technického týmu (TTL)',
@@ -73,11 +72,7 @@
             { id: 101, firstName: 'Anna', lastName: 'Dvořáková', nickname: 'Liška', birthDate: '2009-04-10', foodPreferences: 'vegetarián', arrivalDate: '2027-05-14', departureDate: '2027-05-16', tshirtSize: 'M', notes: '' },
             { id: 102, firstName: 'Petr', lastName: 'Svoboda', nickname: 'Medvěd', birthDate: '2008-11-22', foodPreferences: 'bez omezení', arrivalDate: '2027-05-14', departureDate: '2027-05-16', tshirtSize: 'L', notes: '' },
         ],
-        troopTiedTo: null, // for TP: { leaderName, troopName, code }
-        troopMembers: [
-            { id: 201, name: 'Klára Procházková', code: 'TP-9102', status: 'closed' },
-            { id: 202, name: 'Lukáš Černý', code: 'TP-3341', status: 'open' },
-        ],
+        troopTiedTo: null, // for TP: { leaderName, patrolName, code }
         programmes: [1], // registered programme IDs
         transferredTo: null,
         flash: null,
@@ -88,6 +83,7 @@
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return DEFAULT_STATE();
             const parsed = JSON.parse(raw);
+            if (parsed.role === 'tl') parsed.role = 'pl';
             return { ...DEFAULT_STATE(), ...parsed, profile: { ...DEFAULT_STATE().profile, ...(parsed.profile || {}) } };
         } catch {
             return DEFAULT_STATE();
@@ -213,6 +209,16 @@
 
     renderFlash();
 
+    // Highlight active navigation link in topbar
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.admin-topbar-meta a').forEach((a) => {
+        const hrefFile = (a.getAttribute('href') || '').split('/').pop()?.split('#')[0];
+        if (hrefFile && hrefFile === currentFile) {
+            a.classList.add('is-current');
+            a.setAttribute('aria-current', 'page');
+        }
+    });
+
     // ----------------------------------------------------------------------
     // Page: Login (p-login.twig)
     // ----------------------------------------------------------------------
@@ -270,20 +276,63 @@
     if (dashRoot) {
         const s = loadState();
         const isGroupLeader = s.role === 'pl' || s.role === 'ttl';
-        const isTroopLeader = s.role === 'tl';
-        const isTroopParticipant = s.role === 'tp';
+        const isPatrolMember = s.role === 'tp';
 
         // Status banner
         const bannerEl = document.getElementById('p-status-banner');
         if (bannerEl) {
             const banners = {
-                open: `<div class="alert alert-info" style="margin:0;"><strong>Registrace je otevřená.</strong> Vyplň údaje${isGroupLeader ? ' a přidej členy' : ''}, potom ji uzamkni k schválení.</div>`,
+                open: `<div class="alert alert-info" style="margin:0;"><strong>Registrace je otevřená.</strong> Vyplň údaje${isGroupLeader ? ' a přidej členy' : ''}, potom ji uzamkni ke schválení.</div>`,
                 closed: `<div class="alert alert-warning" style="margin:0;"><strong>Registrace je uzamčená.</strong> Čeká na kontrolu a schválení organizátory. Údaje už nelze běžně upravovat.</div>`,
                 approved: `<div class="alert alert-info" style="margin:0;"><strong>Registrace byla schválena!</strong> Uhraď prosím účastnický poplatek níže – po připsání se odemkne vstupenka a programy.</div>`,
                 paid: `<div class="alert alert-success" style="margin:0;"><strong>Vše je zaplaceno a hotovo!</strong> Těšíme se na tebe na ${esc(s.eventName)}. Níže najdeš vstupenku, potvrzení, SFH a programy.</div>`,
                 cancelled: `<div class="alert alert-danger" style="margin:0;"><strong>Registrace je zrušena (nejedeš).</strong> V případě omylu kontaktuj organizátory akce.</div>`,
             };
             bannerEl.innerHTML = banners[s.status] || '';
+        }
+
+        // Live UX Checklist ("Co udělat teď?")
+        const checklistEl = document.getElementById('p-ux-checklist');
+        if (checklistEl && s.status === 'open') {
+            const profileDone = Boolean(s.profile.firstName && s.profile.lastName && s.profile.birthDate);
+            const groupDone = isGroupLeader ? s.members.length > 0 : isPatrolMember ? Boolean(s.troopTiedTo) : true;
+            const steps = [
+                {
+                    done: profileDone,
+                    title: '1. Osobní údaje',
+                    sub: profileDone ? `${s.profile.firstName} ${s.profile.lastName}` : 'Chybí povinná pole',
+                    href: pageUrl('p-change-details'),
+                },
+                ...(isGroupLeader ? [{
+                    done: groupDone,
+                    title: s.role === 'ttl' ? '2. Členové týmu' : '2. Členové družiny',
+                    sub: groupDone ? `Přidáno: ${s.members.length}` : 'Přidej alespoň 1 člena',
+                    href: pageUrl('p-member-edit'),
+                }] : []),
+                ...(isPatrolMember ? [{
+                    done: groupDone,
+                    title: '2. Připojení k družině',
+                    sub: groupDone ? s.troopTiedTo.patrolName : 'Zadej kód vedoucího družiny',
+                    href: '#p-tp-join-form',
+                }] : []),
+                {
+                    done: false,
+                    title: isGroupLeader || isPatrolMember ? '3. Uzamknout registraci' : '2. Uzamknout registraci',
+                    sub: profileDone && groupDone ? 'Připraveno k odeslání' : 'Nejprve dokonči kroky výše',
+                    href: pageUrl('p-close-registration'),
+                },
+            ];
+            let nextMarked = false;
+            checklistEl.innerHTML = steps.map((st) => {
+                const isNext = !st.done && !nextMarked;
+                if (isNext) nextMarked = true;
+                const cls = st.done ? 'is-done' : (isNext ? 'is-next' : '');
+                const icon = st.done ? 'check_circle' : (isNext ? 'arrow_forward' : 'radio_button_unchecked');
+                return `<a href="${st.href}" class="ux-check-item ${cls}">
+                    <i class="material-icons" aria-hidden="true">${icon}</i>
+                    <div><strong>${esc(st.title)}</strong><div class="text-small">${esc(st.sub)}</div></div>
+                </a>`;
+            }).join('');
         }
 
         // Toggle status-specific cards
@@ -305,7 +354,7 @@
             const rows = [
                 ['Role', ROLE_LABELS[s.role]],
                 ['Kontingent', s.contingent],
-                ...(isGroupLeader || isTroopLeader ? [[s.role === 'ttl' ? 'Název týmu' : 'Název družiny / oddílu', p.groupName || '—']] : []),
+                ...(isGroupLeader ? [[s.role === 'ttl' ? 'Název týmu' : 'Název družiny', p.groupName || '—']] : []),
                 ['Jméno a příjmení', `${p.firstName} ${p.lastName}`.trim() || '—'],
                 ['Přezdívka', p.nickname || '—'],
                 ['Datum narození', p.birthDate || '—'],
@@ -320,64 +369,42 @@
         // Populate PL / TTL members list
         const membersList = document.getElementById('p-members-list');
         if (membersList && isGroupLeader) {
-            const memberLabel = s.role === 'ttl' ? 'Člen týmu' : 'Účastník patroly';
+            const memberLabel = s.role === 'ttl' ? 'Člen týmu' : 'Člen družiny';
             if (s.members.length === 0) {
                 membersList.innerHTML = '<p class="text-muted">Zatím nemáš přidané žádné členy.</p>';
             } else {
                 membersList.innerHTML = s.members.map((m) => {
                     const name = `${m.firstName || ''} ${m.lastName || ''}`.trim() || '(bez jména)';
                     const actions = s.status === 'open'
-                        ? `<a href="${pageUrl('p-member-edit', `?id=${m.id}`)}" class="btn btn-mini btn-grey" aria-label="Upravit ${esc(name)}"><i class="material-icons" aria-hidden="true">edit</i></a>
-                           <a href="${pageUrl('p-member-delete', `?id=${m.id}`)}" class="btn btn-mini btn-grey" aria-label="Smazat ${esc(name)}"><i class="material-icons" aria-hidden="true">delete</i></a>`
-                        : `<a href="${pageUrl('p-member-show', `?id=${m.id}`)}" class="btn btn-mini btn-grey" aria-label="Zobrazit ${esc(name)}"><i class="material-icons" aria-hidden="true">search</i></a>`
+                        ? `<a href="${pageUrl('p-member-edit', `?id=${m.id}`)}" class="btn btn-icon btn-grey" aria-label="Upravit ${esc(name)}" title="Upravit"><i class="material-icons" aria-hidden="true">edit</i></a>
+                           <a href="${pageUrl('p-member-delete', `?id=${m.id}`)}" class="btn btn-icon btn-grey" aria-label="Smazat ${esc(name)}" title="Smazat"><i class="material-icons" aria-hidden="true">delete</i></a>`
+                        : `<a href="${pageUrl('p-member-show', `?id=${m.id}`)}" class="btn btn-icon btn-grey" aria-label="Zobrazit ${esc(name)}" title="Detail"><i class="material-icons" aria-hidden="true">search</i></a>`
                           + (s.role === 'ttl' && s.status !== 'cancelled'
-                              ? ` <a href="${pageUrl('p-change-details-after-lock', `?member=${m.id}`)}" class="btn btn-mini btn-grey" aria-label="Upravit údaje po zamčení pro ${esc(name)}"><i class="material-icons" aria-hidden="true">edit_calendar</i></a>`
+                              ? ` <a href="${pageUrl('p-change-details-after-lock', `?member=${m.id}`)}" class="btn btn-icon btn-grey" aria-label="Upravit údaje po zamčení pro ${esc(name)}" title="Upravit po zamčení"><i class="material-icons" aria-hidden="true">edit_calendar</i></a>`
                               : '');
-                    return `<div class="kv-row" style="padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.15);">
-                        <div><strong>${esc(memberLabel)}: ${esc(name)}</strong> <span class="text-small text-muted">${esc(m.nickname || '')} · ${esc(m.foodPreferences || '')}</span></div>
-                        <div style="display:flex; gap:6px;">${actions}</div>
+                    return `<div class="kv-row">
+                        <div><strong>${esc(memberLabel)}: ${esc(name)}</strong><div class="text-small text-muted">${esc(m.nickname || '')} · ${esc(m.foodPreferences || '')}</div></div>
+                        <div class="row-wrap" style="gap: 6px;">${actions}</div>
                     </div>`;
                 }).join('');
             }
         }
 
-        // Populate TL troop members
-        const tlList = document.getElementById('p-troop-members-list');
-        if (tlList && isTroopLeader) {
-            tlList.innerHTML = s.troopMembers.map((tm) => `
-                <div class="kv-row" style="padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.15);">
-                    <div><strong>${esc(tm.name)}</strong> <span class="pill ${tm.status === 'closed' ? 'pill-ok' : 'pill-warn'}">${tm.status === 'closed' ? 'Uzamčeno' : 'Otevřeno'}</span> <code class="text-small">${esc(tm.code)}</code></div>
-                    ${s.status === 'open' ? `<a href="${pageUrl('p-member-delete', `?troopId=${tm.id}`)}" class="btn btn-mini btn-grey">Odepnout</a>` : ''}
-                </div>
-            `).join('') || '<p class="text-muted">Zatím nikdo není připnutý k oddílu.</p>';
-
-            document.getElementById('p-troop-tie-form')?.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const codeInput = document.getElementById('p-troop-tie-code');
-                const code = (codeInput?.value || '').trim().toUpperCase();
-                if (!code) return;
-                s.troopMembers.push({ id: Date.now(), name: `Nový účastník (${code})`, code, status: 'closed' });
-                saveState(s);
-                setFlash(`Účastník s kódem ${code} byl připnut k oddílu.`, 'success');
-                window.location.reload();
-            });
-        }
-
-        // Populate TP troop status
+        // Populate TP patrol connection status
         const tpBox = document.getElementById('p-tp-troop-box');
-        if (tpBox && isTroopParticipant) {
+        if (tpBox && isPatrolMember) {
             if (s.troopTiedTo) {
-                tpBox.innerHTML = `<p>Jsi připnut/a k oddílu <strong>${esc(s.troopTiedTo.troopName)}</strong> (vedoucí ${esc(s.troopTiedTo.leaderName)}, kód <code>${esc(s.troopTiedTo.code)}</code>).</p>`;
+                tpBox.innerHTML = `<p>Jsi připojen/a k družině <strong>${esc(s.troopTiedTo.patrolName)}</strong> (vedoucí ${esc(s.troopTiedTo.leaderName)}, kód <code>${esc(s.troopTiedTo.code)}</code>).</p>`;
             } else {
-                tpBox.innerHTML = `<p class="text-muted">Zatím nejsi připnut/a k žádnému oddílu. Zadej kód vedoucího nebo mu předej svůj kód <code>${esc(s.tieCode)}</code>.</p>`;
+                tpBox.innerHTML = `<p class="text-muted">Zatím nejsi připojen/a k žádné družině. Zadej kód vedoucího družiny nebo mu předej svůj kód <code>${esc(s.tieCode)}</code>.</p>`;
             }
             document.getElementById('p-tp-join-form')?.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const code = (document.getElementById('p-tp-leader-code')?.value || '').trim().toUpperCase();
                 if (!code) return;
-                s.troopTiedTo = { leaderName: 'Martin Král', troopName: '7. oddíl Vlčata', code };
+                s.troopTiedTo = { leaderName: 'Jan Novák', patrolName: 'Lišáci z Brna', code };
                 saveState(s);
-                setFlash(`Úspěšně jsi se připojil/a k oddílu (${code}).`, 'success');
+                setFlash(`Úspěšně jsi se připojil/a k družině (${code}).`, 'success');
                 window.location.reload();
             });
         }
@@ -439,21 +466,30 @@
         detailsForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const errBox = document.getElementById('p-form-errors');
+            detailsForm.querySelectorAll('.field-error').forEach((n) => n.remove());
             const missing = [];
+            let firstInvalid = null;
             detailsForm.querySelectorAll('[data-required="true"]').forEach((input) => {
                 if (input.closest('[style*="display: none"]')) return;
                 if (!input.value.trim()) {
-                    missing.push(input.dataset.label || input.name);
-                    input.style.borderColor = '#c62828';
+                    const label = input.dataset.label || input.name;
+                    missing.push(label);
+                    input.classList.add('is-invalid');
+                    const msg = document.createElement('div');
+                    msg.className = 'field-error';
+                    msg.textContent = `Pole „${label}“ je povinné.`;
+                    input.insertAdjacentElement('afterend', msg);
+                    if (!firstInvalid) firstInvalid = input;
                 } else {
-                    input.style.borderColor = '';
+                    input.classList.remove('is-invalid');
                 }
             });
             if (missing.length > 0) {
                 if (errBox) {
                     errBox.innerHTML = `<div class="alert alert-warning" role="alert">Vyplň prosím povinná pole: <strong>${esc(missing.join(', '))}</strong></div>`;
-                    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
+                firstInvalid?.focus();
+                firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
 
@@ -571,29 +607,16 @@
     const memberDeleteBtn = document.getElementById('p-member-delete-confirm');
     if (memberDeleteBtn) {
         const s = loadState();
-        const params = new URLSearchParams(window.location.search);
-        const id = Number(params.get('id'));
-        const troopId = Number(params.get('troopId'));
+        const id = Number(new URLSearchParams(window.location.search).get('id'));
         const nameEl = document.getElementById('p-member-delete-name');
-        if (troopId) {
-            const tm = s.troopMembers.find((x) => x.id === troopId);
-            if (nameEl && tm) nameEl.textContent = tm.name;
-            memberDeleteBtn.addEventListener('click', () => {
-                s.troopMembers = s.troopMembers.filter((x) => x.id !== troopId);
-                saveState(s);
-                setFlash('Účastník byl odepnut z oddílu.', 'success');
-                window.location.href = pageUrl('p-dashboard');
-            });
-        } else {
-            const m = s.members.find((x) => x.id === id) || s.members[0];
-            if (nameEl && m) nameEl.textContent = `${m.firstName} ${m.lastName}`;
-            memberDeleteBtn.addEventListener('click', () => {
-                if (m) s.members = s.members.filter((x) => x.id !== m.id);
-                saveState(s);
-                setFlash('Člen byl odstraněn.', 'success');
-                window.location.href = pageUrl('p-dashboard');
-            });
-        }
+        const m = s.members.find((x) => x.id === id) || s.members[0];
+        if (nameEl && m) nameEl.textContent = `${m.firstName} ${m.lastName}`;
+        memberDeleteBtn.addEventListener('click', () => {
+            if (m) s.members = s.members.filter((x) => x.id !== m.id);
+            saveState(s);
+            setFlash('Člen byl odstraněn.', 'success');
+            window.location.href = pageUrl('p-dashboard');
+        });
     }
 
     const skautisImportForm = document.getElementById('p-skautis-import-form');
@@ -708,6 +731,16 @@
                         setFlash(`Přihlášeno na program „${prog.title}“.`, 'success');
                     }
                     renderFlash();
+
+    // Highlight active navigation link in topbar
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.admin-topbar-meta a').forEach((a) => {
+        const hrefFile = (a.getAttribute('href') || '').split('/').pop()?.split('#')[0];
+        if (hrefFile && hrefFile === currentFile) {
+            a.classList.add('is-current');
+            a.setAttribute('aria-current', 'page');
+        }
+    });
                     renderProgrammes();
                 });
             });

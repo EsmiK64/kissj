@@ -17,9 +17,9 @@
             <label for="rta-reason">Důvod vrácení (odešle se e-mailem) *</label>
             <textarea id="rta-reason" class="modern-input" rows="3" required style="width: 100%;" placeholder="Např. Potřebujeme doplnit zdravotní informace před vystavením nové platby."></textarea>
         </div>
-        <div class="row-wrap" style="gap: 10px; margin-top: 14px;">
-            <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">undo</i> Vrátit ke schválení</button>
-            <a href="/pages/participant-detail.twig" class="btn btn-grey">Zrušit</a>
+        <div class="action-bar">
+            <button type="submit" class="btn btn-small"><i class="material-icons" aria-hidden="true">undo</i> Vrátit ke schválení</button>
+            <a href="/pages/participant-detail.twig" class="btn btn-small btn-grey">Zrušit</a>
         </div>
     </form>
     <div id="rta-done" class="alert alert-success" style="display: none; margin-top: 16px;">Účastník byl vrácen do stavu Uzamčeno (ke schválení) a e-mail s důvodem byl odeslán.</div>

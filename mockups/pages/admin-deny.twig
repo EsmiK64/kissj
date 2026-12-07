@@ -16,9 +16,9 @@
             <label for="deny-reason">Důvod zamítnutí (bude vložen do e-mailu účastníkovi) *</label>
             <textarea id="deny-reason" class="modern-input" rows="4" required style="width: 100%;" placeholder="Např. Chybí nahraný souhlas zákonného zástupce u člena Petra Svobody."></textarea>
         </div>
-        <div class="row-wrap" style="gap: 10px; margin-top: 14px;">
-            <button type="submit" class="btn" style="background: #c62828; border-color: #c62828;"><i class="material-icons" aria-hidden="true">block</i> Zamítnout a odeslat e-mail</button>
-            <a href="/pages/approve.twig" class="btn btn-grey">Zrušit</a>
+        <div class="action-bar">
+            <button type="submit" class="btn btn-small btn-danger"><i class="material-icons" aria-hidden="true">block</i> Zamítnout a odeslat e-mail</button>
+            <a href="/pages/approve.twig" class="btn btn-small btn-grey">Zrušit</a>
             <a href="/pages/emails.twig#mail-denial" class="btn btn-small btn-grey">Náhled e-mailu</a>
         </div>
     </form>

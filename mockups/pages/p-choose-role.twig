@@ -12,7 +12,7 @@
     </div>
 
     <div class="admin-card admin-card-nested" style="margin-bottom: 18px;">
-        <div class="row-wrap" style="justify-content: space-between; align-items: center;">
+        <div class="row-wrap" style="justify-content: space-between;">
             <div>
                 <strong>Kontingent (u mezinárodních akcí)</strong>
                 <div class="text-small text-muted">Na akcích s kontingenty (např. CEJ) si nejprve zvol zemi / kontingent.</div>
@@ -28,74 +28,64 @@
     </div>
 
     <div class="tile-grid">
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="pl">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Vedoucí patroly (PL)</span>
-                <span class="split-tile-sub">Registruje sebe i členy své družiny a platí za celou patrolu najednou.</span>
+        <a href="/pages/p-dashboard.twig" class="tile-split" data-choose-role="pl">
+            <div class="tile-split-left">
+                <div class="tile-split-title">Vedoucí patroly (PL)</div>
+                <div class="tile-split-sub">Registruje sebe i členy své družiny a platí za celou patrolu najednou.</div>
             </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">19</span>
-                <span class="split-tile-unit">volných</span>
-            </div>
-        </a>
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="tl">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Vedoucí oddílu (TL)</span>
-                <span class="split-tile-sub">Vede oddíl (Troop) – připíná samostatně registrované účastníky pomocí kódu.</span>
-            </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">12</span>
-                <span class="split-tile-unit">volných</span>
+            <div class="tile-split-right">
+                <span class="tile-split-num">19</span>
+                <span class="tile-split-unit">volných</span>
             </div>
         </a>
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="tp">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Účastník oddílu (TP)</span>
-                <span class="split-tile-sub">Vyplní své údaje a připojí se k vedoucímu oddílu přes osobní kód.</span>
+        <a href="/pages/p-dashboard.twig" class="tile-split" data-choose-role="tp">
+            <div class="tile-split-left">
+                <div class="tile-split-title">Účastník družiny (TP)</div>
+                <div class="tile-split-sub">Vyplní své údaje a připojí se ke své družině pomocí osobního kódu.</div>
             </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">140</span>
-                <span class="split-tile-unit">volných</span>
-            </div>
-        </a>
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="ist">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Servis tým (IST)</span>
-                <span class="split-tile-sub">Pomáhá se zázemím, programem či technickou stránkou akce (18+).</span>
-            </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">24</span>
-                <span class="split-tile-unit">volných</span>
+            <div class="tile-split-right">
+                <span class="tile-split-num">140</span>
+                <span class="tile-split-unit">volných</span>
             </div>
         </a>
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="guest">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Host (Guest)</span>
-                <span class="split-tile-sub">Pozvaný host, řečník nebo zástupce partnerské organizace.</span>
+        <a href="/pages/p-dashboard.twig" class="tile-split" data-choose-role="ist">
+            <div class="tile-split-left">
+                <div class="tile-split-title">Servis tým (IST)</div>
+                <div class="tile-split-sub">Pomáhá se zázemím, programem či technickou stránkou akce (18+).</div>
             </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">∞</span>
-                <span class="split-tile-unit">otevřeno</span>
-            </div>
-        </a>
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="ttl">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Vedoucí technického týmu (TTL)</span>
-                <span class="split-tile-sub">Registruje realizační / technický tým s možností úprav členů i po zamčení.</span>
-            </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">6</span>
-                <span class="split-tile-unit">volných</span>
+            <div class="tile-split-right">
+                <span class="tile-split-num">24</span>
+                <span class="tile-split-unit">volných</span>
             </div>
         </a>
-        <a href="/pages/p-dashboard.twig" class="split-tile" data-choose-role="ot">
-            <div class="split-tile-main">
-                <span class="split-tile-title">Organizační tým (OT)</span>
-                <span class="split-tile-sub">Člen štábu akce a organizačního týmu.</span>
+        <a href="/pages/p-dashboard.twig" class="tile-split" data-choose-role="guest">
+            <div class="tile-split-left">
+                <div class="tile-split-title">Host (Guest)</div>
+                <div class="tile-split-sub">Pozvaný host, řečník nebo zástupce partnerské organizace.</div>
             </div>
-            <div class="split-tile-metric">
-                <span class="split-tile-num">OT</span>
-                <span class="split-tile-unit">otevřeno</span>
+            <div class="tile-split-right">
+                <span class="tile-split-num">∞</span>
+                <span class="tile-split-unit">otevřeno</span>
+            </div>
+        </a>
+        <a href="/pages/p-dashboard.twig" class="tile-split" data-choose-role="ttl">
+            <div class="tile-split-left">
+                <div class="tile-split-title">Vedoucí technického týmu (TTL)</div>
+                <div class="tile-split-sub">Registruje realizační / technický tým s možností úprav členů i po zamčení.</div>
+            </div>
+            <div class="tile-split-right">
+                <span class="tile-split-num">6</span>
+                <span class="tile-split-unit">volných</span>
+            </div>
+        </a>
+        <a href="/pages/p-dashboard.twig" class="tile-split" data-choose-role="ot">
+            <div class="tile-split-left">
+                <div class="tile-split-title">Organizační tým (OT)</div>
+                <div class="tile-split-sub">Člen štábu akce a organizačního týmu.</div>
+            </div>
+            <div class="tile-split-right">
+                <span class="tile-split-num">OT</span>
+                <span class="tile-split-unit">otevřeno</span>
             </div>
         </a>
     </div>

@@ -19,17 +19,19 @@ Jan,Novák,Zelený podtábor,U-101,G-12
 Anna,Dvořáková,Zelený podtábor,U-102,G-12
 Neexistující,Osoba,Modrý podtábor,U-103,G-13</textarea>
         </div>
-        <div class="row-wrap" style="gap: 10px; margin-top: 12px;">
-            <button type="submit" class="btn btn-grey"><i class="material-icons" aria-hidden="true">preview</i> Zkontrolovat (Dry-run)</button>
-            <button type="button" class="btn" onclick="document.getElementById('csv-applied').style.display='';"><i class="material-icons" aria-hidden="true">upload</i> Zapsat do databáze</button>
+        <div class="action-bar">
+            <button type="submit" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">preview</i> Zkontrolovat (Dry-run)</button>
+            <button type="button" class="btn btn-small" onclick="document.getElementById('csv-applied').style.display='';"><i class="material-icons" aria-hidden="true">upload</i> Zapsat do databáze</button>
         </div>
     </form>
     <div id="csv-report" style="display: none; margin-top: 16px;">
         <div class="alert alert-info"><strong>Výsledek kontroly:</strong> 2 platné řádky připraveny k zápisu, 1 problémový řádek přeskočen.</div>
-        <table class="data-table">
-            <thead><tr><th>Řádek</th><th>Jméno</th><th>Problém</th></tr></thead>
-            <tbody><tr><td>4</td><td>Neexistující Osoba</td><td><span class="pill pill-warn">Neodpovídá žádný účastník</span></td></tr></tbody>
-        </table>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Řádek</th><th>Jméno</th><th>Problém</th></tr></thead>
+                <tbody><tr><td>4</td><td>Neexistující Osoba</td><td><span class="pill pill-warn">Neodpovídá žádný účastník</span></td></tr></tbody>
+            </table>
+        </div>
     </div>
     <div id="csv-applied" class="alert alert-success" style="display: none; margin-top: 14px;">Interní hodnoty byly úspěšně zapsány pro 2 účastníky.</div>
 </section>

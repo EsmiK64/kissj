@@ -5,36 +5,39 @@
 
 {% block pageContent %}
 <div id="p-dashboard-root">
-    <div id="p-status-banner" style="margin-bottom: 18px;"></div>
+    <div id="p-status-banner" style="margin-bottom: 16px;"></div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+    {# Live UX Checklist for Open status ("Co udělat teď?") #}
+    <div id="p-ux-checklist" class="ux-checklist" data-show-status="open"></div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start;">
         {# Personal summary card #}
-        <section class="admin-card">
+        <section class="admin-card" style="margin-bottom: 0;">
             <div class="admin-card-header">
                 <div>
                     <h2>Moje údaje</h2>
                     <span class="pill pill-info" data-bind="roleLabel">Vedoucí patroly (PL)</span>
                 </div>
-                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <div class="row-wrap">
                     <a href="/pages/p-change-details.twig" class="btn btn-small" data-show-status="open"><i class="material-icons" aria-hidden="true">edit</i> Upravit údaje</a>
                     <a href="/pages/p-change-details-after-lock.twig" class="btn btn-small btn-grey" data-show-status="closed,approved,paid"><i class="material-icons" aria-hidden="true">edit_calendar</i> Upravit po zamčení</a>
                 </div>
             </div>
             <div id="p-profile-summary"></div>
-            <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;" data-show-status="open">
-                <a href="/pages/p-close-registration.twig" class="btn"><i class="material-icons" aria-hidden="true">lock</i> Uzamknout registraci</a>
-                <a href="/pages/p-choose-role.twig" class="btn btn-grey btn-small">Změnit roli</a>
+            <div class="action-bar" data-show-status="open">
+                <a href="/pages/p-close-registration.twig" class="btn btn-small"><i class="material-icons" aria-hidden="true">lock</i> Uzamknout registraci</a>
+                <a href="/pages/p-choose-role.twig" class="btn btn-small btn-grey">Změnit roli</a>
             </div>
         </section>
 
         {# Group card: Patrol Leader / Technical Team Leader #}
-        <section class="admin-card" data-show-role="pl,ttl">
+        <section class="admin-card" style="margin-bottom: 0;" data-show-role="pl,ttl">
             <div class="admin-card-header">
                 <div>
                     <h2>Členové skupiny</h2>
                     <span class="text-small text-muted">Přidej členy ručně nebo je natáhni přímo ze SkautISu.</span>
                 </div>
-                <div style="display: flex; gap: 6px; flex-wrap: wrap;" data-show-status="open">
+                <div class="row-wrap" data-show-status="open">
                     <a href="/pages/p-member-edit.twig" class="btn btn-small"><i class="material-icons" aria-hidden="true">person_add</i> Přidat člena</a>
                     <a href="/pages/p-skautis-import.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">cloud_download</i> Ze SkautIS</a>
                 </div>
@@ -42,32 +45,20 @@
             <div id="p-members-list"></div>
         </section>
 
-        {# Group card: Troop Leader #}
-        <section class="admin-card" data-show-role="tl">
+        {# Group card: Účastník družiny (TP) #}
+        <section class="admin-card" style="margin-bottom: 0;" data-show-role="tp">
             <div class="admin-card-header">
-                <h2>Účastníci oddílu (Troop)</h2>
-            </div>
-            <form id="p-troop-tie-form" class="row-wrap" style="gap: 8px; margin-bottom: 14px;" data-show-status="open">
-                <input id="p-troop-tie-code" class="modern-input" type="text" placeholder="Osobní kód účastníka (např. TP-4821)" style="flex: 1;">
-                <button type="submit" class="btn btn-small">Připnout k oddílu</button>
-            </form>
-            <div id="p-troop-members-list"></div>
-        </section>
-
-        {# Group card: Troop Participant #}
-        <section class="admin-card" data-show-role="tp">
-            <div class="admin-card-header">
-                <h2>Připojení k oddílu</h2>
+                <h2>Připojení k družině</h2>
             </div>
             <div id="p-tp-troop-box"></div>
-            <form id="p-tp-join-form" class="row-wrap" style="gap: 8px; margin-top: 12px;" data-show-status="open,closed">
-                <input id="p-tp-leader-code" class="modern-input" type="text" placeholder="Kód vedoucího oddílu (např. TL-1234)" style="flex: 1;">
-                <button type="submit" class="btn btn-small">Připojit se k oddílu</button>
+            <form id="p-tp-join-form" class="row-wrap" style="gap: 10px; margin-top: 14px;" data-show-status="open,closed">
+                <input id="p-tp-leader-code" class="modern-input" type="text" placeholder="Kód vedoucího družiny (např. PL-4829)" style="flex: 1;">
+                <button type="submit" class="btn btn-small">Připojit k družině</button>
             </form>
         </section>
 
         {# Payment card (Approved) #}
-        <section class="admin-card" data-show-status="approved">
+        <section class="admin-card" style="margin-bottom: 0;" data-show-status="approved">
             <div class="admin-card-header">
                 <div>
                     <h2>Údaje k platbě</h2>
@@ -75,7 +66,7 @@
                 </div>
             </div>
             <div class="row-wrap" style="gap: 18px; align-items: center;">
-                {{ qrPlaceholder('SPD*1.0*ACC:CZ6508000000192000145399*AM:2400.00*CC:CZK*X-VS:2704829') }}
+                {{ qrPlaceholder(136, 'QR platba') }}
                 <div style="flex: 1; min-width: 200px;">
                     <div class="kv-row"><span class="text-muted">Číslo účtu</span><strong>2400123456 / 2010</strong></div>
                     <div class="kv-row"><span class="text-muted">Variabilní symbol</span><strong>2704829</strong></div>
@@ -83,36 +74,36 @@
                     <div class="kv-row"><span class="text-muted">Splatnost</span><strong>30. 4. 2027</strong></div>
                 </div>
             </div>
-            <div style="margin-top: 16px;">
-                <button type="button" class="btn" id="p-simulate-pay-btn"><i class="material-icons" aria-hidden="true">paid</i> Simulovat zaplacení (přejít do stavu Zaplaceno)</button>
+            <div class="action-bar">
+                <button type="button" class="btn btn-small" id="p-simulate-pay-btn"><i class="material-icons" aria-hidden="true">paid</i> Simulovat zaplacení (přejít na Zaplaceno)</button>
             </div>
         </section>
 
         {# Paid Ticket, Receipt, SFH & Transfer card #}
-        <section class="admin-card" data-show-status="paid">
+        <section class="admin-card" style="margin-bottom: 0;" data-show-status="paid">
             <div class="admin-card-header">
                 <div>
                     <h2>Vstupenka &amp; dokumenty</h2>
                     <span class="pill pill-ok">Zaplaceno</span>
                 </div>
-                <a href="/pages/p-receipt.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">receipt_long</i> Potvrzení o platbě</a>
+                <a href="/pages/p-receipt.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">receipt_long</i> Potvrzení</a>
             </div>
             <div class="row-wrap" style="gap: 18px; align-items: center;">
-                {{ qrPlaceholder('KISSJ-ENTRY-OBR-4829') }}
+                {{ qrPlaceholder(136, 'QR vstupenka') }}
                 <div style="flex: 1; min-width: 200px;">
                     <p style="margin-top: 0;">Ukaž tento QR kód na bráně při příjezdu na akci.</p>
-                    <div class="kv-row"><span class="text-muted">SFH (Safe from Harm)</span><span class="pill pill-ok">Splněno ✅</span></div>
+                    <div class="kv-row"><span class="text-muted">SFH (Safe from Harm)</span><span class="pill pill-ok">Splněno</span></div>
                     <div class="kv-row"><span class="text-muted">Podtábor</span><strong>Zelený podtábor</strong></div>
                 </div>
             </div>
-            <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
-                <a href="/pages/p-transfer-ticket.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">swap_horiz</i> Převést lístek na jiného účastníka</a>
+            <div class="action-bar">
+                <a href="/pages/p-transfer-ticket.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">swap_horiz</i> Převést lístek</a>
                 <a href="/pages/p-receipt.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">picture_as_pdf</i> Stáhnout potvrzení</a>
             </div>
         </section>
 
         {# Paid Programmes widget #}
-        <section class="admin-card" data-show-status="paid">
+        <section class="admin-card" style="margin-bottom: 0;" data-show-status="paid">
             <div class="admin-card-header">
                 <h2>Moje programy</h2>
                 <a href="/pages/p-programmes.twig" class="btn btn-small"><i class="material-icons" aria-hidden="true">event</i> Vybrat programy</a>
