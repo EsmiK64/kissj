@@ -1,0 +1,59 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Úprava účastníka & role' %}
+{% set pageTitle = 'Upravit účastníka a roli – kissj Admin' %}
+
+{% block pageContent %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;">
+    <section class="admin-card">
+        <div class="admin-card-header">
+            <h2>Upravit údaje účastníka (Admin)</h2>
+            <a href="/pages/participant-detail.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Detail</a>
+        </div>
+        <form onsubmit="event.preventDefault(); document.getElementById('admin-edit-done').style.display='';">
+            <div class="form-group">
+                <label for="ae-fn">Křestní jméno</label>
+                <input id="ae-fn" class="modern-input" type="text" value="Jan" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="ae-ln">Příjmení</label>
+                <input id="ae-ln" class="modern-input" type="text" value="Novák" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="ae-food">Strava</label>
+                <select id="ae-food" class="modern-select" style="width: 100%;">
+                    <option selected>Bez omezení</option>
+                    <option>Vegetarián</option>
+                    <option>Bezlepková</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ae-note">Interní poznámka administrátora</label>
+                <textarea id="ae-note" class="modern-input" rows="2" style="width: 100%;">Potvrzen pozdní příjezd v pátek ve 21:00.</textarea>
+            </div>
+            <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">save</i> Uložit změny</button>
+        </form>
+        <div id="admin-edit-done" class="alert alert-success" style="display: none; margin-top: 12px;">Údaje účastníka byly uloženy.</div>
+    </section>
+
+    <section class="admin-card" id="change-role">
+        <h2>Změna role účastníka</h2>
+        <p class="text-muted text-small">Roli lze změnit u odemčené registrace (bez navázaných členů patroly/oddílu/týmu).</p>
+        <form onsubmit="event.preventDefault(); document.getElementById('admin-role-done').style.display='';">
+            <div class="form-group">
+                <label for="ar-role">Nová role</label>
+                <select id="ar-role" class="modern-select" style="width: 100%;">
+                    <option value="pl">Vedoucí patroly (PL)</option>
+                    <option value="tl">Vedoucí oddílu (TL)</option>
+                    <option value="tp">Účastník oddílu (TP)</option>
+                    <option value="ist" selected>Servis tým (IST)</option>
+                    <option value="guest">Host (Guest)</option>
+                    <option value="ttl">Vedoucí technického týmu (TTL)</option>
+                    <option value="ot">Organizační tým (OT)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">swap_horiz</i> Změnit roli</button>
+        </form>
+        <div id="admin-role-done" class="alert alert-success" style="display: none; margin-top: 12px;">Role účastníka byla úspěšně změněna.</div>
+    </section>
+</div>
+{% endblock %}

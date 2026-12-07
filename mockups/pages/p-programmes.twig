@@ -1,0 +1,16 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Programy' %}
+{% set pageTitle = 'Výběr programů – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2>Programy na <span data-bind="eventName">Obrok 27</span></h2>
+            <span class="text-small text-muted">Přihlas se na programové bloky. Výlučné sekce (např. sobota dopoledne) hlídají časové překryvy.</span>
+        </div>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na přehled</a>
+    </div>
+    <div id="p-programmes-list"></div>
+</section>
+{% endblock %}

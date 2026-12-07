@@ -1,0 +1,28 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Potvrzení o platbě' %}
+{% set pageTitle = 'Potvrzení o přijetí platby – kissj' %}
+{% set showSteps = false %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 760px; margin: 0 auto; padding: 32px;">
+    <div class="admin-card-header">
+        <div>
+            <h2>Potvrzení o přijetí platby</h2>
+            <span class="text-small text-muted">Číslo dokladu: <strong>2027-004829</strong></span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-small" onclick="window.print()"><i class="material-icons" aria-hidden="true">print</i> Tisk / PDF</button>
+            <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey">Zpět</a>
+        </div>
+    </div>
+    <p><strong>Příjemce platby:</strong><br/>Junák – český skaut, z. s., Senovážné nám. 24, 110 00 Praha 1, IČO: 00409430</p>
+    <hr style="border: 0; border-top: 1px solid rgba(128,128,128,0.25); margin: 16px 0;">
+    <p>Potvrzujeme přijetí platby na akci <strong data-bind="eventName">Obrok 27</strong> (14.–16. 5. 2027).</p>
+    <div class="kv-row"><span class="text-muted">Přijato za osobu</span><strong id="p-receipt-name">Jan Novák</strong></div>
+    <div class="kv-row"><span class="text-muted">Bydliště</span><strong id="p-receipt-address">Kounicova 18, 602 00 Brno</strong></div>
+    <div class="kv-row"><span class="text-muted">Další osoby v platbě</span><strong id="p-receipt-members">Anna Dvořáková, Petr Svoboda</strong></div>
+    <div class="kv-row"><span class="text-muted">Částka</span><strong>2 400 Kč</strong></div>
+    <div class="kv-row"><span class="text-muted">Variabilní symbol</span><strong>2704829</strong></div>
+    <div class="kv-row"><span class="text-muted">Datum přijetí platby</span><strong>22. 4. 2027</strong></div>
+</section>
+{% endblock %}

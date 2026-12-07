@@ -1,0 +1,13 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Detail člena' %}
+{% set pageTitle = 'Detail člena – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 680px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <h2>Detail člena skupiny (jen pro čtení)</h2>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na přehled</a>
+    </div>
+    <div id="p-member-show-card"></div>
+</section>
+{% endblock %}

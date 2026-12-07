@@ -1,0 +1,77 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Mapa všech obrazovek' %}
+{% set pageTitle = 'Mapa obrazovek – kissj Redesign' %}
+
+{% block pageContent %}
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2>Kompletní mapa obrazovek redesignu kissj</h2>
+            <span class="text-small text-muted">Každá obrazovka produkčního kissj má zde svůj interaktivní prototyp.</span>
+        </div>
+        <a href="/landing.twig" class="btn btn-small">Spustit od úvodu (Landing)</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+        <div class="admin-card admin-card-nested">
+            <h3>1. Veřejný web &amp; přihlášení</h3>
+            <ul style="line-height: 1.9; padding-left: 18px;">
+                <li><a href="/landing.twig">Úvodní stránka &amp; výběr akce (Landing)</a></li>
+                <li><a href="/pages/p-login.twig">Přihlášení (SkautIS + e-mail)</a></li>
+                <li><a href="/pages/p-login-link-sent.twig">Přihlašovací odkaz odeslán</a></li>
+                <li><a href="/pages/p-login-help.twig">Nápověda k přihlášení</a></li>
+                <li><a href="/pages/p-choose-role.twig">Výběr role &amp; kontingentu (všech 7 rolí)</a></li>
+                <li><a href="/pages/p-roster.twig">Veřejný seznam družin (Roster)</a></li>
+            </ul>
+        </div>
+
+        <div class="admin-card admin-card-nested">
+            <h3>2. Účastnický průchod (všechny stavy)</h3>
+            <ul style="line-height: 1.9; padding-left: 18px;">
+                <li><a href="/pages/p-dashboard.twig">Můj přehled (Open / Closed / Approved / Paid / Cancelled)</a></li>
+                <li><a href="/pages/p-change-details.twig">Vyplnění / úprava osobních údajů</a></li>
+                <li><a href="/pages/p-change-details-after-lock.twig">Úprava údajů po zamčení (vč. TTP)</a></li>
+                <li><a href="/pages/p-member-edit.twig">Přidat / upravit člena patroly nebo týmu</a></li>
+                <li><a href="/pages/p-member-show.twig">Detail člena (jen ke čtení)</a></li>
+                <li><a href="/pages/p-member-delete.twig">Smazání člena / odepnutí z oddílu</a></li>
+                <li><a href="/pages/p-skautis-import.twig">Import členů ze SkautIS</a></li>
+                <li><a href="/pages/p-close-registration.twig">Uzamčení registrace</a></li>
+                <li><a href="/pages/p-programmes.twig">Výběr programů účastníka</a></li>
+                <li><a href="/pages/p-programme-detail.twig">Detail programu</a></li>
+                <li><a href="/pages/p-transfer-ticket.twig">Převod lístku na jiného účastníka</a></li>
+                <li><a href="/pages/p-receipt.twig">Potvrzení o přijetí platby (PDF/tisk)</a></li>
+            </ul>
+        </div>
+
+        <div class="admin-card admin-card-nested">
+            <h3>3. Administrace (Admin Hub &amp; operace)</h3>
+            <ul style="line-height: 1.9; padding-left: 18px;">
+                <li><a href="/alt-1-command-tiles.twig">Admin Hub (přepínač 6 admin rolí)</a></li>
+                <li><a href="/pages/approve.twig">Schvalování (fronta)</a> · <a href="/pages/admin-deny.twig">Zamítnutí</a> · <a href="/pages/admin-return-to-approval.twig">Vrácení ke schválení</a></li>
+                <li><a href="/pages/payments.twig">Banka &amp; platby</a> · <a href="/pages/admin-payment-actions.twig">Platební operace &amp; Fio sync</a></li>
+                <li><a href="/pages/entry.twig">Vstup &amp; Check-in (Brána)</a></li>
+                <li><a href="/pages/participants.twig">Účastníci &amp; Guest table</a></li>
+                <li><a href="/pages/participant-detail.twig">Detail účastníka (Mend)</a> · <a href="/pages/admin-edit-participant.twig">Upravit &amp; Změnit roli</a></li>
+                <li><a href="/pages/admin-groups.twig">Oddíly (Troops), Tech týmy &amp; OT</a></li>
+                <li><a href="/pages/roles.twig">Limity, role &amp; pole</a></li>
+                <li><a href="/pages/food.twig">Stravování &amp; diety</a></li>
+                <li><a href="/pages/safety.twig">Zdraví &amp; SOS/SZT</a></li>
+                <li><a href="/pages/sfh.twig">SFH bezpečnostní příprava</a></li>
+                <li><a href="/pages/programmes.twig">Programy (kalendář)</a> · <a href="/pages/admin-programme-detail.twig">Detail programu &amp; sekce</a></li>
+                <li><a href="/pages/admin-badges.twig">Generátor visaček (Badges)</a></li>
+                <li><a href="/pages/admin-values-import.twig">Import interních hodnot (CSV)</a></li>
+                <li><a href="/pages/future-app.twig">Externí IST App &amp; Exporty</a></li>
+            </ul>
+        </div>
+
+        <div class="admin-card admin-card-nested">
+            <h3>4. Sekundární &amp; technické obrazovky</h3>
+            <ul style="line-height: 1.9; padding-left: 18px;">
+                <li><a href="/pages/emails.twig">Náhledy transakčních e-mailů (8 šablon)</a></li>
+                <li><a href="/pages/errors.twig">Chybové stránky (404 / 405)</a></li>
+                <li><a href="/pages/backend-gap.twig">Analýza backendu (Backend Gap)</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

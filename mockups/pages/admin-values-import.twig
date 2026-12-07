@@ -1,0 +1,36 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Import interních hodnot (CSV)' %}
+{% set pageTitle = 'Import podtáborů a ID – kissj Admin' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 820px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <div>
+            <h2>Hromadný import interních hodnot (CSV)</h2>
+            <span class="text-small text-muted">Přiřazení podtáborů, unikátních a společných ID podle jména a příjmení (nejprve dry-run náhled, pak zápis).</span>
+        </div>
+        <a href="/pages/participants.twig" class="btn btn-small btn-grey">Zpět</a>
+    </div>
+    <form onsubmit="event.preventDefault(); document.getElementById('csv-report').style.display='';">
+        <div class="form-group">
+            <label for="csv-input">Vlož CSV data (hlavička: <code>firstName,lastName,subcamp,internalUniqueId,internalCommonId</code>)</label>
+            <textarea id="csv-input" class="modern-input" rows="5" style="width: 100%; font-family: monospace; font-size: 0.85rem;">firstName,lastName,subcamp,internalUniqueId,internalCommonId
+Jan,Novák,Zelený podtábor,U-101,G-12
+Anna,Dvořáková,Zelený podtábor,U-102,G-12
+Neexistující,Osoba,Modrý podtábor,U-103,G-13</textarea>
+        </div>
+        <div class="row-wrap" style="gap: 10px; margin-top: 12px;">
+            <button type="submit" class="btn btn-grey"><i class="material-icons" aria-hidden="true">preview</i> Zkontrolovat (Dry-run)</button>
+            <button type="button" class="btn" onclick="document.getElementById('csv-applied').style.display='';"><i class="material-icons" aria-hidden="true">upload</i> Zapsat do databáze</button>
+        </div>
+    </form>
+    <div id="csv-report" style="display: none; margin-top: 16px;">
+        <div class="alert alert-info"><strong>Výsledek kontroly:</strong> 2 platné řádky připraveny k zápisu, 1 problémový řádek přeskočen.</div>
+        <table class="data-table">
+            <thead><tr><th>Řádek</th><th>Jméno</th><th>Problém</th></tr></thead>
+            <tbody><tr><td>4</td><td>Neexistující Osoba</td><td><span class="pill pill-warn">Neodpovídá žádný účastník</span></td></tr></tbody>
+        </table>
+    </div>
+    <div id="csv-applied" class="alert alert-success" style="display: none; margin-top: 14px;">Interní hodnoty byly úspěšně zapsány pro 2 účastníky.</div>
+</section>
+{% endblock %}

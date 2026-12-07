@@ -1,0 +1,98 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Platební operace' %}
+{% set pageTitle = 'Platební operace – kissj Admin' %}
+
+{% block pageContent %}
+<div class="admin-card" style="padding: 16px 22px; margin-bottom: 16px;">
+    <div class="row-wrap" style="justify-content: space-between; align-items: center;">
+        <div>
+            <h2 style="margin: 0;">Platební operace (Add / Cancel / Price / Transfer / Auto-match)</h2>
+            <span class="text-small text-muted">Všech 5 detailních platebních obrazovek z kissj na jednom místě.</span>
+        </div>
+        <a href="/pages/payments.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na platby</a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;">
+    <section class="admin-card" id="add-payment">
+        <h3>1. Přidat novou platbu</h3>
+        <form onsubmit="event.preventDefault(); this.nextElementSibling.style.display='';">
+            <div class="form-group">
+                <label for="ap-price">Částka (Kč)</label>
+                <input id="ap-price" class="modern-input" type="number" value="800" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="ap-note">Poznámka k platbě</label>
+                <input id="ap-note" class="modern-input" type="text" value="Doplatek za extra tričko" style="width: 100%;">
+            </div>
+            <button type="submit" class="btn btn-small">Vygenerovat platbu &amp; poslat e-mail</button>
+        </form>
+        <div class="alert alert-success" style="display: none; margin-top: 12px;">Nová platba (800 Kč, VS 2704899) byla přidána.</div>
+    </section>
+
+    <section class="admin-card" id="change-price">
+        <h3>2. Změnit cenu čekající platby</h3>
+        <form onsubmit="event.preventDefault(); this.nextElementSibling.style.display='';">
+            <div class="form-group">
+                <label for="cp-price">Nová částka (původně 2 400 Kč)</label>
+                <input id="cp-price" class="modern-input" type="number" value="1800" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="cp-reason">Důvod změny ceny</label>
+                <input id="cp-reason" class="modern-input" type="text" value="Sleva za 1 odhlášeného člena patroly" style="width: 100%;">
+            </div>
+            <button type="submit" class="btn btn-small">Změnit cenu &amp; poslat novou platbu</button>
+        </form>
+        <div class="alert alert-success" style="display: none; margin-top: 12px;">Původní platba zrušena, nová platba na 1 800 Kč vygenerována a odeslána.</div>
+    </section>
+
+    <section class="admin-card" id="cancel-payment">
+        <h3>3. Zrušit platbu</h3>
+        <form onsubmit="event.preventDefault(); this.nextElementSibling.style.display='';">
+            <div class="form-group">
+                <label for="canp-reason">Důvod zrušení platby (VS 2704829)</label>
+                <input id="canp-reason" class="modern-input" type="text" value="Duplicitně vystavená platba" style="width: 100%;">
+            </div>
+            <button type="submit" class="btn btn-small" style="background: #c62828; border-color: #c62828;">Zrušit platbu</button>
+        </form>
+        <div class="alert alert-warning" style="display: none; margin-top: 12px;">Platba byla označena jako zrušená a e-mail byl odeslán.</div>
+    </section>
+
+    <section class="admin-card" id="transfer-payment">
+        <h3>4. Převod platby mezi účastníky</h3>
+        <form onsubmit="event.preventDefault(); this.nextElementSibling.style.display='';">
+            <div class="form-group">
+                <label for="tp-from">E-mail plátce (zaplaceno)</label>
+                <input id="tp-from" class="modern-input" type="email" value="jan.novak@skaut.cz" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="tp-to">E-mail příjemce (schváleno)</label>
+                <input id="tp-to" class="modern-input" type="email" value="tereza.mala@skaut.cz" style="width: 100%;">
+            </div>
+            <button type="submit" class="btn btn-small">Převést platbu</button>
+        </form>
+        <div class="alert alert-success" style="display: none; margin-top: 12px;">Platba byla úspěšně převedena na Terezu Malou.</div>
+    </section>
+
+    <section class="admin-card" id="payments-auto" style="grid-column: 1 / -1;">
+        <div class="admin-card-header">
+            <div>
+                <h3>5. Automatické párování bankovních pohybů (Fio API)</h3>
+                <span class="text-small text-muted">Poslední synchronizace: dnes 07:15 · 5 nespárovaných pohybů</span>
+            </div>
+            <button type="button" class="btn btn-small" onclick="document.getElementById('auto-pair-done').style.display='';"><i class="material-icons" aria-hidden="true">sync</i> Spárovat s bankou nyní</button>
+        </div>
+        <div id="auto-pair-done" class="alert alert-success" style="display: none; margin-bottom: 12px;">Staženo 3 nové pohyby z Fio banky, 2 automaticky spárovány!</div>
+        <table class="data-table">
+            <thead>
+                <tr><th>Datum</th><th>Protiúčet</th><th>VS</th><th>Částka</th><th>Stav</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>2027-04-22</td><td>Jan Novák</td><td>2704829</td><td>2 400 Kč</td><td><span class="pill pill-ok">Spárováno</span></td></tr>
+                <tr><td>2027-04-22</td><td>Marie Králová</td><td>999999</td><td>2 400 Kč</td><td><span class="pill pill-warn">Neznámý VS</span></td></tr>
+                <tr><td>2027-04-21</td><td>Petr Dvořák</td><td>2704112</td><td>1 200 Kč</td><td><span class="pill pill-danger">Jiná částka</span></td></tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

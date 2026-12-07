@@ -1,0 +1,60 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Náhledy e-mailů' %}
+{% set pageTitle = 'Transakční e-maily – kissj Mockup' %}
+
+{% block pageContent %}
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2>Náhledy transakčních e-mailů kissj</h2>
+            <span class="text-small text-muted">Vyber šablonu e-mailu pro náhled jednotného vizuálu.</span>
+        </div>
+        <a href="/pages/sitemap.twig" class="btn btn-small btn-grey">Mapa obrazovek</a>
+    </div>
+
+    <div class="row-wrap" style="gap: 8px; margin-bottom: 18px;" id="email-selector">
+        <button type="button" class="btn btn-mini" data-mail="mail-login">Přihlašovací odkaz</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-closed">Registrace uzamčena</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-payment">Schváleno + platba</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-paid">Platba přijata</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-denial">Zamítnutí registrace</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-return">Vráceno ke schválení</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-price">Změna ceny platby</button>
+        <button type="button" class="btn btn-mini btn-grey" data-mail="mail-transfer">Převod lístku</button>
+    </div>
+
+    <div style="border: 1px solid rgba(128,128,128,0.25); border-radius: 12px; max-width: 640px; margin: 0 auto; overflow: hidden; background: var(--color-card-background);">
+        <div style="background: var(--color-main); color: #fff; padding: 16px 22px; font-weight: 700;">kissj · Obrok 27</div>
+        <div style="padding: 24px;" id="email-preview-body">
+            <h3 style="margin-top: 0;">Přihlašovací odkaz na Obrok 27</h3>
+            <p>Ahoj! Tady je tvůj jednorázový přihlašovací odkaz do registračního systému kissj. Platí 15 minut.</p>
+            <p><a href="/pages/p-choose-role.twig" class="btn">Přihlásit se do kissj</a></p>
+            <p class="text-small text-muted">Pokud jsi o přihlášení nežádal/a, tento e-mail můžeš ignorovat.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+(() => {
+    const templates = {
+        'mail-login': '<h3>Přihlašovací odkaz na Obrok 27</h3><p>Ahoj! Tady je tvůj jednorázový přihlašovací odkaz do registračního systému kissj. Platí 15 minut.</p><p><span class="btn">Přihlásit se do kissj</span></p>',
+        'mail-closed': '<h3>Registrace byla uzamčena</h3><p>Ahoj Jane, tvoje registrace na <strong>Obrok 27</strong> (Lišáci z Brna) byla úspěšně uzamčena a předána organizátorům ke schválení.</p>',
+        'mail-payment': '<h3>Registrace schválena – pokyny k platbě</h3><p>Skvělá zpráva! Tvoje registrace byla schválena. Uhraď prosím <strong>2 400 Kč</strong> na účet <strong>2400123456/2010</strong>, VS <strong>2704829</strong> do 30. 4. 2027.</p>',
+        'mail-paid': '<h3>Platba přijata – těšíme se na tebe!</h3><p>Tvou platbu 2 400 Kč jsme úspěšně spárovali. V kissj si nyní můžeš stáhnout potvrzení, zobrazit QR vstupenku a vybrat si programy.</p>',
+        'mail-denial': '<h3>Registrace vrácena k doplnění</h3><p>Ahoj Jane, tvou registraci jsme zatím nemohli schválit. <strong>Důvod:</strong> Chybí nahraný souhlas zákonného zástupce u člena Petra Svobody. Oprav prosím údaje a registraci znovu uzamkni.</p>',
+        'mail-return': '<h3>Registrace vrácena do fronty schvalování</h3><p>Tvoje schválená registrace byla vrácena ke kontrole před vystavením nové platby. Důvod: Doplnění zdravotních údajů.</p>',
+        'mail-price': '<h3>Změna částky platby</h3><p>Původní platba byla zrušena a byla vystavena nová platba na částku <strong>1 800 Kč</strong> (VS 2704899). Důvod: Sleva za odhlášeného člena.</p>',
+        'mail-transfer': '<h3>Převod vstupenky dokončen</h3><p>Tvoje zaplacená vstupenka na Obrok 27 byla úspěšně převedena na účastníka <strong>Tereza Malá</strong>.</p>',
+    };
+    const body = document.getElementById('email-preview-body');
+    const btns = document.querySelectorAll('#email-selector [data-mail]');
+    const show = (id) => {
+        if (!templates[id]) return;
+        body.innerHTML = templates[id];
+        btns.forEach((b) => b.classList.toggle('btn-grey', b.dataset.mail !== id));
+    };
+    btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.mail)));
+    if (location.hash && templates[location.hash.slice(1)]) show(location.hash.slice(1));
+})();
+</script>
+{% endblock %}

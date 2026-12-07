@@ -1,0 +1,54 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Veřejný seznam družin' %}
+{% set pageTitle = 'Seznam přihlášených družin – kissj' %}
+{% set showSteps = false %}
+
+{% block pageContent %}
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2>Přihlášené družiny – <span data-bind="eventName">Obrok 27</span></h2>
+            <span class="text-small text-muted">Veřejný přehled zaplacených družin (roster).</span>
+        </div>
+        <a href="/landing.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Úvod</a>
+    </div>
+    <div class="filter-bar">
+        <input type="search" class="modern-input" placeholder="Hledat družinu nebo vedoucího…">
+        <select class="modern-select" aria-label="Kontingent">
+            <option value="">Všechny kontingenty</option>
+            <option value="cz">Český (CZ)</option>
+            <option value="sk">Slovenský (SK)</option>
+        </select>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Družina</th>
+                <th>Kontingent</th>
+                <th>Vedoucí</th>
+                <th>Členové</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Lišáci z Brna</strong></td>
+                <td><span class="pill pill-info">CZ</span></td>
+                <td>Jan Novák (Vlk)</td>
+                <td>Anna Dvořáková, Petr Svoboda, Tomáš Kučera</td>
+            </tr>
+            <tr>
+                <td><strong>Bobři Plzeň</strong></td>
+                <td><span class="pill pill-info">CZ</span></td>
+                <td>Marie Králová (Vydra)</td>
+                <td>Jakub Marek, Sofie Malá, Ondřej Kříž, Klára Benešová</td>
+            </tr>
+            <tr>
+                <td><strong>Tatranskí orli</strong></td>
+                <td><span class="pill pill-neutral">SK</span></td>
+                <td>Marek Kováč (Sokol)</td>
+                <td>Zuzana Horváthová, Peter Varga, Lucia Tóthová</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}

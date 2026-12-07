@@ -1,0 +1,44 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% from "components/_macros.twig" import qrPlaceholder %}
+{% set sectionTitle = 'Generátor visaček (Badges)' %}
+{% set pageTitle = 'Generátor visaček – kissj Admin' %}
+
+{% block pageContent %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+    <section class="admin-card">
+        <div class="admin-card-header">
+            <h2>Vygenerovat PDF visačky (Badges)</h2>
+            <a href="/alt-1-command-tiles.twig" class="btn btn-small btn-grey">Přehled</a>
+        </div>
+        <form onsubmit="event.preventDefault(); document.getElementById('badge-gen-done').style.display='';">
+            <p class="text-small text-muted">Vyber role pro vygenerování tiskového PDF souboru (oboustranné karty s QR kódem vstupenky):</p>
+            <div style="display: grid; gap: 8px; margin: 12px 0;">
+                <label><input type="checkbox" checked> Vedoucí patroly (PL) – 101 ks</label>
+                <label><input type="checkbox" checked> Účastníci patroly (PP) – 486 ks</label>
+                <label><input type="checkbox" checked> Servis tým (IST) – 184 ks</label>
+                <label><input type="checkbox"> Hosté (Guest) – 29 ks</label>
+                <label><input type="checkbox"> Organizační tým (OT) – 42 ks</label>
+            </div>
+            <div class="row-wrap" style="gap: 10px; margin-top: 14px;">
+                <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">badge</i> Vygenerovat PDF (771 visaček)</button>
+                <button type="button" class="btn btn-grey btn-small" onclick="window.print()">Tisknout náhled</button>
+            </div>
+        </form>
+        <div id="badge-gen-done" class="alert alert-success" style="display: none; margin-top: 14px;">Soubor <code>obrok27-badges-pl-pp-ist.pdf</code> připraven ke stažení.</div>
+    </section>
+
+    <section class="admin-card">
+        <h3>Náhled visačky</h3>
+        <div style="border: 2px solid var(--color-main); border-radius: 12px; padding: 20px; max-width: 300px; margin: 12px auto; text-align: center; background: var(--color-card-background);">
+            <div style="font-weight: 800; color: var(--color-main); letter-spacing: 0.05em;">OBROK 27</div>
+            <div style="font-size: 1.35rem; font-weight: 700; margin-top: 8px;">Jan Novák</div>
+            <div class="text-muted">Vlk · Lišáci z Brna</div>
+            <div style="margin: 10px 0;"><span class="pill pill-info">Vedoucí patroly</span> <span class="pill pill-ok">Zelený podtábor</span></div>
+            <div style="display: flex; justify-content: center; margin-top: 10px;">
+                {{ qrPlaceholder('KISSJ-ENTRY-OBR-4829') }}
+            </div>
+            <div class="text-small text-muted" style="margin-top: 6px;">OBR-4829 · #0142</div>
+        </div>
+    </section>
+</div>
+{% endblock %}

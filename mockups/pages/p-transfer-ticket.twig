@@ -1,0 +1,20 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Převod lístku' %}
+{% set pageTitle = 'Převést lístek – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 680px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <div>
+            <h2>Převést lístek na jiného účastníka</h2>
+            <span class="text-small text-muted">Zadej osobní kód (tieCode) příjemce, který má stejnou roli a schválenou registraci.</span>
+        </div>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět</a>
+    </div>
+    <form id="p-transfer-form" class="row-wrap" style="gap: 10px; margin-bottom: 16px;">
+        <input id="p-transfer-code" class="modern-input" type="text" placeholder="Osobní kód příjemce (např. OBR-9912)" value="OBR-9912" style="flex: 1;">
+        <button type="submit" class="btn">Vyhledat příjemce</button>
+    </form>
+    <div id="p-transfer-preview" style="display: none;"></div>
+</section>
+{% endblock %}

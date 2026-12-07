@@ -1,0 +1,50 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Detail programu & sekce' %}
+{% set pageTitle = 'Detail programu a sekce – kissj Admin' %}
+
+{% block pageContent %}
+<div style="display: grid; gap: 18px;">
+    <section class="admin-card">
+        <div class="admin-card-header">
+            <div>
+                <h2>Lanové centrum &amp; slaňování</h2>
+                <span class="pill pill-info">Sekce: Outdoor (výlučná)</span>
+                <span class="pill pill-ok">18 / 24 obsazeno</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-small btn-grey" onclick="window.print()"><i class="material-icons" aria-hidden="true">print</i> Prezenční listina (PDF)</button>
+                <a href="/pages/programmes.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Kalendář programů</a>
+            </div>
+        </div>
+        <form class="row-wrap" style="gap: 8px; margin-bottom: 14px;" onsubmit="event.preventDefault(); document.getElementById('prog-assign-done').style.display='';">
+            <input class="modern-input" type="text" placeholder="ID nebo jméno účastníka k ručnímu přiřazení…" value="Petr Svoboda" style="flex: 1;">
+            <button type="submit" class="btn btn-small"><i class="material-icons" aria-hidden="true">person_add</i> Přiřadit účastníka</button>
+        </form>
+        <div id="prog-assign-done" class="alert alert-success" style="display: none; margin-bottom: 12px;">Účastník Petr Svoboda byl přiřazen k programu.</div>
+        <table class="data-table">
+            <thead><tr><th>Jméno</th><th>Role</th><th>Stav</th><th>Akce</th></tr></thead>
+            <tbody>
+                <tr><td>Jan Novák</td><td>PL</td><td><span class="pill pill-ok">Zaplaceno</span></td><td><button type="button" class="btn btn-mini btn-grey" onclick="this.closest('tr').remove();">Odebrat</button></td></tr>
+                <tr><td>Anna Dvořáková</td><td>PP</td><td><span class="pill pill-ok">Zaplaceno</span></td><td><button type="button" class="btn btn-mini btn-grey" onclick="this.closest('tr').remove();">Odebrat</button></td></tr>
+                <tr><td>Karel Novotný</td><td>IST</td><td><span class="pill pill-warn">Nepravidelné (nezaplaceno)</span></td><td><button type="button" class="btn btn-mini btn-grey" onclick="this.closest('tr').remove();">Odebrat</button></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="admin-card" id="sections">
+        <div class="admin-card-header">
+            <h3>Programové sekce &amp; výlučnost</h3>
+            <span class="text-small text-muted">Výlučná sekce brání přihlášení na dva časově se překrývající programy.</span>
+        </div>
+        <table class="data-table">
+            <thead><tr><th>Sekce</th><th>Výlučná</th><th>Počet programů</th><th>Konflikty</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Outdoor</strong></td><td><span class="pill pill-ok">Ano</span></td><td>14</td><td>0</td></tr>
+                <tr><td><strong>Debaty</strong></td><td><span class="pill pill-ok">Ano</span></td><td>10</td><td>0</td></tr>
+                <tr><td><strong>Dílny</strong></td><td><span class="pill pill-neutral">Ne</span></td><td>16</td><td>—</td></tr>
+                <tr><td><strong>Povinné</strong></td><td><span class="pill pill-neutral">Ne</span></td><td>6</td><td>—</td></tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

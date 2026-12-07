@@ -1,0 +1,144 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Úprava údajů' %}
+{% set pageTitle = 'Upravit údaje – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 820px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <div>
+            <h2>Vyplnit / upravit osobní údaje</h2>
+            <span class="pill pill-info" data-bind="roleLabel">Vedoucí patroly (PL)</span>
+        </div>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na přehled</a>
+    </div>
+
+    <div id="p-form-errors" style="margin-bottom: 14px;"></div>
+
+    <form id="p-details-form" novalidate>
+        <div class="form-group" data-show-role="pl,tl,ttl">
+            <label for="f-groupName">Název družiny / oddílu / týmu *</label>
+            <input id="f-groupName" name="groupName" class="modern-input" type="text" data-required="true" data-label="Název skupiny" style="width: 100%;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+                <label for="f-firstName">Křestní jméno *</label>
+                <input id="f-firstName" name="firstName" class="modern-input" type="text" data-required="true" data-label="Křestní jméno" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="f-lastName">Příjmení *</label>
+                <input id="f-lastName" name="lastName" class="modern-input" type="text" data-required="true" data-label="Příjmení" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="f-nickname">Přezdívka</label>
+                <input id="f-nickname" name="nickname" class="modern-input" type="text" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="f-birthDate">Datum narození *</label>
+                <input id="f-birthDate" name="birthDate" class="modern-input" type="date" data-required="true" data-label="Datum narození" style="width: 100%;">
+                <div class="text-small text-muted">Zkus zadat datum mladší než 18 let (např. 2010-01-01) pro zobrazení souhlasu rodičů.</div>
+            </div>
+            <div class="form-group">
+                <label for="f-telephoneNumber">Telefon *</label>
+                <input id="f-telephoneNumber" name="telephoneNumber" class="modern-input" type="tel" data-required="true" data-label="Telefon" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="f-email">Kontaktní e-mail *</label>
+                <input id="f-email" name="email" class="modern-input" type="email" data-required="true" data-label="Kontaktní e-mail" style="width: 100%;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="f-permanentResidence">Trvalé bydliště *</label>
+            <input id="f-permanentResidence" name="permanentResidence" class="modern-input" type="text" data-required="true" data-label="Trvalé bydliště" style="width: 100%;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+                <label for="f-scoutUnit">Středisko / oddíl</label>
+                <input id="f-scoutUnit" name="scoutUnit" class="modern-input" type="text" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="f-foodPreferences">Stravovací omezení</label>
+                <select id="f-foodPreferences" name="foodPreferences" class="modern-select" style="width: 100%;">
+                    <option value="bez omezení">Bez omezení</option>
+                    <option value="vegetarián">Vegetarián</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="bezlepková">Bezlepková dieta</option>
+                    <option value="bezlaktózová">Bezlaktózová dieta</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="f-tshirtShape">Střih trička</label>
+                <select id="f-tshirtShape" name="tshirtShape" class="modern-select" style="width: 100%;">
+                    <option value="pánské">Pánské</option>
+                    <option value="dámské">Dámské</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="f-tshirtSize">Velikost trička</label>
+                <select id="f-tshirtSize" name="tshirtSize" class="modern-select" style="width: 100%;">
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="p-parental-consent-wrap" class="admin-card admin-card-nested" style="display: none; margin: 14px 0;">
+            <label for="f-parentalConsent"><strong>Souhlas zákonného zástupce (účastník pod 18 let)</strong></label>
+            <input id="f-parentalConsent" name="parentalConsent" type="file" style="display: block; margin-top: 8px;">
+            <div class="text-small text-muted" style="margin-top: 4px;">PDF nebo obrázek, max 10 MB.</div>
+        </div>
+
+        <div data-show-role="ist,ot,ttl" style="margin-top: 14px;">
+            <h3>Údaje pro servis / realizační tým</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <div class="form-group">
+                    <label for="f-arrivalDate">Datum příjezdu</label>
+                    <input id="f-arrivalDate" name="arrivalDate" class="modern-input" type="date" style="width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label for="f-departureDate">Datum odjezdu</label>
+                    <input id="f-departureDate" name="departureDate" class="modern-input" type="date" style="width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label for="f-driversLicense">Řidičský průkaz</label>
+                    <input id="f-driversLicense" name="driversLicense" class="modern-input" type="text" placeholder="např. B, B+E" style="width: 100%;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="f-skills">Dovednosti a zkušenosti</label>
+                <textarea id="f-skills" name="skills" class="modern-input" rows="3" style="width: 100%;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Preferované pracovní pozice:</label>
+                <div class="row-wrap" style="gap: 14px; margin-top: 6px;">
+                    <label><input type="checkbox" name="preferredPosition[]" value="program"> Program</label>
+                    <label><input type="checkbox" name="preferredPosition[]" value="zazemi"> Technické zázemí</label>
+                    <label><input type="checkbox" name="preferredPosition[]" value="kuchyne"> Kuchyně &amp; strava</label>
+                    <label><input type="checkbox" name="preferredPosition[]" value="brana"> Brána / Check-in</label>
+                    <label><input type="checkbox" name="preferredPosition[]" value="zdravotnik"> Zdravotník</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="f-healthProblems">Zdravotní omezení / alergie</label>
+            <input id="f-healthProblems" name="healthProblems" class="modern-input" type="text" placeholder="alergie, dlouhodobé problémy" style="width: 100%;">
+        </div>
+        <div class="form-group">
+            <label for="f-notes">Poznámka pro organizátory</label>
+            <textarea id="f-notes" name="notes" class="modern-input" rows="2" style="width: 100%;"></textarea>
+        </div>
+
+        <div class="row-wrap" style="gap: 10px; margin-top: 18px;">
+            <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">save</i> Uložit údaje a pokračovat</button>
+            <a href="/pages/p-dashboard.twig" class="btn btn-grey">Zrušit</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Import ze SkautIS' %}
+{% set pageTitle = 'Přidat členy ze SkautIS – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 720px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <div>
+            <h2>Přidat členy ze SkautIS</h2>
+            <span class="text-small text-muted">Vyber členy ze své jednotky (42. oddíl Junáka Brno), které chceš jedním klikem přidat do skupiny.</span>
+        </div>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět</a>
+    </div>
+    <div id="p-skautis-errors" style="margin-bottom: 12px;"></div>
+    <form id="p-skautis-import-form">
+        <div class="admin-card admin-card-nested" style="margin-bottom: 14px;">
+            <label style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.15);">
+                <input type="checkbox" name="skautisMember" data-first-name="Tomáš" data-last-name="Kučera" data-nickname="Sokol" data-birth-date="2009-02-18" checked>
+                <span><strong>Tomáš Kučera (Sokol)</strong> · nar. 18. 2. 2009</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.15);">
+                <input type="checkbox" name="skautisMember" data-first-name="Eliška" data-last-name="Veselá" data-nickname="Veverka" data-birth-date="2009-08-03" checked>
+                <span><strong>Eliška Veselá (Veverka)</strong> · nar. 3. 8. 2009</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                <input type="checkbox" name="skautisMember" data-first-name="Matěj" data-last-name="Horák" data-nickname="Ježek" data-birth-date="2008-12-11">
+                <span><strong>Matěj Horák (Ježek)</strong> · nar. 11. 12. 2008</span>
+            </label>
+        </div>
+        <div class="row-wrap" style="gap: 10px;">
+            <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">cloud_download</i> Přidat vybrané členy</button>
+            <a href="/pages/p-dashboard.twig" class="btn btn-grey">Zrušit</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

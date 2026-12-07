@@ -46,7 +46,7 @@ if (is_dir($distDir)) {
 mkdir($distDir . '/pages', 0775, true);
 
 // Copy static assets
-foreach (['mockups.css', 'calendar.css', 'mockups.js'] as $asset) {
+foreach (['mockups.css', 'calendar.css', 'mockups.js', 'participant-app.js'] as $asset) {
     copy($mockupsDir . '/' . $asset, $distDir . '/' . $asset);
 }
 copy($repoRoot . '/public/styles.css', $distDir . '/styles.css');
@@ -62,24 +62,36 @@ $loader = new \Twig\Loader\FilesystemLoader($mockupsDir);
 $twig = new \Twig\Environment($loader, ['cache' => false]);
 
 $rewriteHtml = static function (string $html, string $prefix): string {
+    // Mark HTML as static build for JS router
+    $html = str_replace('<html ', '<html data-static="true" data-prefix="' . $prefix . '" ', $html);
+
     // Rewrite root-relative template links to static .html paths
-    $html = str_replace('href="/alt-1-command-tiles.twig"', 'href="' . $prefix . 'index.html"', $html);
-    $html = preg_replace('#href="/(pages/[a-z0-9\-]+)\.twig([^"]*)"#i', 'href="' . $prefix . '$1.html$2"', $html) ?? $html;
+    $html = str_replace('href="/landing.twig"', 'href="' . $prefix . 'index.html"', $html);
+    $html = str_replace('href="/alt-1-command-tiles.twig"', 'href="' . $prefix . 'admin.html"', $html);
+    $html = preg_replace(
+        '#href="/(pages/[a-z0-9\-]+)\.twig([^"]*)"#i',
+        'href="' . $prefix . '$1.html$2"',
+        $html
+    ) ?? $html;
 
     // Rewrite root-relative CSS/JS assets
-    foreach (['styles.css', 'mockups.css', 'calendar.css', 'mockups.js'] as $asset) {
+    foreach (['styles.css', 'mockups.css', 'calendar.css', 'mockups.js', 'participant-app.js'] as $asset) {
         $html = str_replace('"' . '/' . $asset . '"', '"' . $prefix . $asset . '"', $html);
     }
 
     return $html;
 };
 
-// Build index.html
-$indexHtml = $rewriteHtml($twig->render('alt-1-command-tiles.twig'), './');
-file_put_contents($distDir . '/index.html', $indexHtml);
+// Build index.html (Public Event Landing) and admin.html (Admin Hub)
+$landingHtml = $rewriteHtml($twig->render('landing.twig'), './');
+file_put_contents($distDir . '/index.html', $landingHtml);
+
+$adminHtml = $rewriteHtml($twig->render('alt-1-command-tiles.twig'), './');
+file_put_contents($distDir . '/admin.html', $adminHtml);
 
 // Build pages/*.html
 $pageFiles = glob($mockupsDir . '/pages/*.twig') ?: [];
+$builtCount = 2;
 foreach ($pageFiles as $file) {
     $base = basename($file);
     if (str_starts_with($base, '_')) {
@@ -88,6 +100,7 @@ foreach ($pageFiles as $file) {
     $outName = preg_replace('/\.twig$/', '.html', $base);
     $html = $rewriteHtml($twig->render('pages/' . $base), '../');
     file_put_contents($distDir . '/pages/' . $outName, $html);
+    $builtCount++;
 }
 
-echo "Static mockups built in mockups/dist/\n";
+echo "Static mockups built in mockups/dist/ ({$builtCount} pages)\n";

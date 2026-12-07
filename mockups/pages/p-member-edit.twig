@@ -1,0 +1,59 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Člen skupiny' %}
+{% set pageTitle = 'Přidat / upravit člena – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 720px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <h2 id="p-member-title">Přidat člena patroly / technického týmu</h2>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět</a>
+    </div>
+    <div id="p-member-errors" style="margin-bottom: 12px;"></div>
+    <form id="p-member-form" novalidate>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+                <label for="m-firstName">Křestní jméno *</label>
+                <input id="m-firstName" name="firstName" class="modern-input" type="text" required style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="m-lastName">Příjmení *</label>
+                <input id="m-lastName" name="lastName" class="modern-input" type="text" required style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="m-nickname">Přezdívka</label>
+                <input id="m-nickname" name="nickname" class="modern-input" type="text" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="m-birthDate">Datum narození</label>
+                <input id="m-birthDate" name="birthDate" class="modern-input" type="date" value="2009-05-15" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label for="m-foodPreferences">Strava</label>
+                <select id="m-foodPreferences" name="foodPreferences" class="modern-select" style="width: 100%;">
+                    <option value="bez omezení">Bez omezení</option>
+                    <option value="vegetarián">Vegetarián</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="bezlepková">Bezlepková dieta</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="m-tshirtSize">Velikost trička</label>
+                <select id="m-tshirtSize" name="tshirtSize" class="modern-select" style="width: 100%;">
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="m-notes">Poznámka / zdravotní omezení</label>
+            <textarea id="m-notes" name="notes" class="modern-input" rows="2" style="width: 100%;"></textarea>
+        </div>
+        <div class="row-wrap" style="gap: 10px; margin-top: 16px;">
+            <button type="submit" class="btn"><i class="material-icons" aria-hidden="true">save</i> Uložit člena</button>
+            <a href="/pages/p-dashboard.twig" class="btn btn-grey">Zrušit</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

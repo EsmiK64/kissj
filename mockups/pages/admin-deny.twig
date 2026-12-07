@@ -1,0 +1,27 @@
+{% extends "pages/_admin-subpage-shell.twig" %}
+{% set sectionTitle = 'Zamítnutí registrace' %}
+{% set pageTitle = 'Zamítnout registraci – kissj Admin' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 680px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <div>
+            <h2>Zamítnout registraci účastníka</h2>
+            <span class="text-small text-muted">Účastník: <strong>Jan Novák (Lišáci z Brna · PL)</strong> · stav bude vrácen na Otevřená a odešle se e-mail s důvodem.</span>
+        </div>
+        <a href="/pages/approve.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na schvalování</a>
+    </div>
+    <form onsubmit="event.preventDefault(); document.getElementById('deny-done').style.display='';">
+        <div class="form-group">
+            <label for="deny-reason">Důvod zamítnutí (bude vložen do e-mailu účastníkovi) *</label>
+            <textarea id="deny-reason" class="modern-input" rows="4" required style="width: 100%;" placeholder="Např. Chybí nahraný souhlas zákonného zástupce u člena Petra Svobody."></textarea>
+        </div>
+        <div class="row-wrap" style="gap: 10px; margin-top: 14px;">
+            <button type="submit" class="btn" style="background: #c62828; border-color: #c62828;"><i class="material-icons" aria-hidden="true">block</i> Zamítnout a odeslat e-mail</button>
+            <a href="/pages/approve.twig" class="btn btn-grey">Zrušit</a>
+            <a href="/pages/emails.twig#mail-denial" class="btn btn-small btn-grey">Náhled e-mailu</a>
+        </div>
+    </form>
+    <div id="deny-done" class="alert alert-warning" style="display: none; margin-top: 16px;">Registrace byla zamítnuta, vrácena do stavu Otevřená a e-mail s důvodem byl odeslán.</div>
+</section>
+{% endblock %}

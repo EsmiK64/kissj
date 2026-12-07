@@ -1,0 +1,26 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Nápověda k přihlášení' %}
+{% set pageTitle = 'Nápověda k přihlášení – kissj' %}
+{% set showSteps = false %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 760px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <h2>Nápověda k přihlášení</h2>
+        <a href="/pages/p-login.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na přihlášení</a>
+    </div>
+    <h3>1. Přihlašovací e-mail nedorazil</h3>
+    <ul style="line-height: 1.7; padding-left: 20px;">
+        <li>Zkontroluj složku <strong>Spam / Hromadné / Promo akce</strong>.</li>
+        <li>Ověř, že jsi zadal/a správnou e-mailovou adresu bez překlepů.</li>
+        <li>Počkej 2–3 minuty a případně si nech poslat nový odkaz (starý přestane platit).</li>
+    </ul>
+    <h3>2. Problémy se SkautIS</h3>
+    <ul style="line-height: 1.7; padding-left: 20px;">
+        <li>Pro uzamčení registrace musí být tvůj účet ve SkautIS propojen s reálnou osobou a aktivním členstvím.</li>
+        <li>Pokud jsi účet propojil/a nedávno, odhlaš se z kissj a znovu se přihlaš přes SkautIS.</li>
+    </ul>
+    <h3>3. Zapomenutý e-mail registrace</h3>
+    <p class="text-muted">Pokud si nepamatuješ, pod jakým e-mailem jsi registraci založil/a, napiš na kontaktní e-mail organizátorů akce.</p>
+</section>
+{% endblock %}

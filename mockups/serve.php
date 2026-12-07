@@ -44,7 +44,7 @@ if (preg_match('/\.(css|js|png|jpg|jpeg|svg|woff2?|ttf|otf|webp)$/i', $path) ===
 
 $template = ltrim($path, '/');
 if ($template === '') {
-    $template = 'alt-1-command-tiles.twig';
+    $template = 'landing.twig';
 }
 
 if (

@@ -1,0 +1,42 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Přihlášení' %}
+{% set pageTitle = 'Přihlášení – kissj' %}
+
+{% block bodyClass %}p-step-login{% endblock %}
+
+{% block pageContent %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;" data-page-step="login">
+    <section class="admin-card">
+        <h2>Přihlášení na <span data-bind="eventName">Obrok 27</span></h2>
+        <p class="text-muted">Pro členy Junáka doporučujeme přihlášení přes SkautIS – automaticky ověří členství a předvyplní údaje.</p>
+        <a href="/pages/p-choose-role.twig" id="p-login-skautis-btn" class="btn btn-block" style="margin-bottom: 14px;">
+            <i class="material-icons" aria-hidden="true">verified_user</i> Přihlásit přes SkautIS
+        </a>
+        <p class="text-inside-line">nebo</p>
+        <form id="p-login-email-form" novalidate>
+            <div class="form-group">
+                <label for="p-login-email" class="text-small">E-mail (pro hosty / bez SkautIS):</label>
+                <input id="p-login-email" class="modern-input" type="email" placeholder="jan.novak@skaut.cz" value="jan.novak@skaut.cz" required style="width: 100%; margin-top: 6px;">
+            </div>
+            <button type="submit" class="btn btn-block btn-grey">Poslat přihlašovací odkaz</button>
+        </form>
+        <div style="margin-top: 14px; text-align: center;">
+            <a href="/pages/p-login-help.twig" class="text-small">Nedaří se ti přihlásit? Zobrazit nápovědu</a>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h3>Jak registrace probíhá</h3>
+        <ol style="padding-left: 20px; line-height: 1.8;">
+            <li>Přihlásíš se přes SkautIS nebo jednorázový e-mailový odkaz.</li>
+            <li>Vybereš si svou roli na akci (družina, oddíl, IST, host, technický tým…).</li>
+            <li>Vyplníš osobní údaje a případně přidáš členy své skupiny.</li>
+            <li>Uzamkneš registraci a počkáš na schválení organizátory.</li>
+            <li>Zaplatíš a odemkne se ti <strong>vstupenka, potvrzení, SFH a programy</strong>.</li>
+        </ol>
+        <div style="margin-top: 16px;">
+            <a href="/landing.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět na výběr akce</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

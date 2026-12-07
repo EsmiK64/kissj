@@ -1,0 +1,15 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Odstranění člena' %}
+{% set pageTitle = 'Smazat člena – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 580px; margin: 0 auto; text-align: center; padding: 28px;">
+    <i class="material-icons" aria-hidden="true" style="font-size: 46px; color: #c62828;">person_remove</i>
+    <h2>Opravdu chceš odstranit účastníka?</h2>
+    <p>Účastník <strong id="p-member-delete-name">Anna Dvořáková</strong> bude odebrán z tvé skupiny. Tuto akci nepůjde vrátit zpět.</p>
+    <div class="row-wrap" style="justify-content: center; gap: 10px; margin-top: 18px;">
+        <button type="button" class="btn" id="p-member-delete-confirm" style="background: #c62828; border-color: #c62828;">Ano, odstranit</button>
+        <a href="/pages/p-dashboard.twig" class="btn btn-grey">Zrušit</a>
+    </div>
+</section>
+{% endblock %}

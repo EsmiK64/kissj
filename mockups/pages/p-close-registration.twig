@@ -1,0 +1,18 @@
+{% extends "pages/_participant-shell.twig" %}
+{% set sectionTitle = 'Uzamčení registrace' %}
+{% set pageTitle = 'Uzamknout registraci – kissj' %}
+
+{% block pageContent %}
+<section class="admin-card" style="max-width: 680px; margin: 0 auto;">
+    <div class="admin-card-header">
+        <h2>Opravdu chceš uzamknout registraci?</h2>
+        <a href="/pages/p-dashboard.twig" class="btn btn-small btn-grey"><i class="material-icons" aria-hidden="true">arrow_back</i> Zpět</a>
+    </div>
+    <p class="text-muted">Po uzamčení zkontrolují organizátoři tvoje údaje a pošlou ti pokyny k platbě. Většinu údajů už poté nebude možné měnit.</p>
+    <div id="p-close-checks" style="margin: 16px 0;"></div>
+    <div class="row-wrap" style="gap: 10px;">
+        <button type="button" class="btn" id="p-close-confirm-btn"><i class="material-icons" aria-hidden="true">lock</i> Ano, uzamknout a odeslat ke schválení</button>
+        <a href="/pages/p-dashboard.twig" class="btn btn-grey">Ještě upravit</a>
+    </div>
+</section>
+{% endblock %}
